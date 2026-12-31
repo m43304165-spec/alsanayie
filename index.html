@@ -4,40 +4,43 @@
 <title>الصنيعي</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Cairo,Arial}
-body{margin:0;color:#f7ecd2;min-height:100vh;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),repeating-linear-gradient(45deg,#e8b33d08 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,#e8b33d08 0 2px,transparent 2px 26px),#080706}
-.wrap{max-width:520px;margin:auto;padding:14px 16px 40px;border-left:1px solid #8a6a2544;border-right:1px solid #8a6a2544;min-height:100vh}
-.logo{text-align:center;font-size:42px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#fff3c4,#e8b33d 55%,#9a6d10);-webkit-background-clip:text;color:transparent}
-.head{display:flex;align-items:center;justify-content:space-between}.head h1{font-size:28px;color:#fff;margin:8px 0}
+body{margin:0;color:#f7ecd2;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),#080706}
+.wrap{max-width:520px;margin:auto;padding:14px 16px 40px;min-height:100vh}
+.logo{text-align:center;font-size:42px;font-weight:900;color:#e8b33d;cursor:pointer}
+.head{display:flex;align-items:center;justify-content:space-between}.head h1{font-size:28px;color:#fff}
 .back{width:46px;height:46px;border-radius:50%;border:1.5px solid #e8b33d;background:#14110c;color:#e8b33d;font-size:22px;cursor:pointer}.sp{width:46px}
 .divider{text-align:center;color:#e8b33d;margin-bottom:14px}
-.divider:before,.divider:after{content:"";display:inline-block;vertical-align:middle;width:34%;height:1px;background:linear-gradient(90deg,transparent,#e8b33d);margin:0 10px}
-.card{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:20px;padding:16px;margin:12px 0;box-shadow:inset 0 1px 0 #ffe9a833,0 10px 24px #000}
+.card{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:20px;padding:16px;margin:12px 0}
 input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:14px;font-size:16px}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d 50%,#b57f0e);color:#1c1202;font-size:19px;font-weight:900;margin:8px 0;box-shadow:0 7px 20px #e8b33d44;cursor:pointer}
-.btn .arr{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#171106;color:#e8b33d;align-items:center;justify-content:center;margin-right:10px;vertical-align:middle}
-.btn2{width:100%;padding:14px;border-radius:16px;background:linear-gradient(180deg,#241c11,#100e0a);color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
-.btnRed{width:100%;padding:14px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1.5px solid #a33;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
+.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d,#b57f0e);color:#1c1202;font-size:19px;font-weight:900;margin:8px 0;cursor:pointer}
+.btn .arr{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#171106;color:#e8b33d;align-items:center;justify-content:center;margin-right:10px}
+.btn2{width:100%;padding:14px;border-radius:16px;background:#171208;color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
+.btnRed{width:100%;padding:14px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1px solid #a33;font-weight:800;margin:6px 0;cursor:pointer}
 .screen{display:none}.screen.on{display:block}.gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}
 .role{padding:26px;text-align:center;cursor:pointer}
-.ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);box-shadow:0 0 36px #e8b33d77}
+.ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c)}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;color:#fff;cursor:pointer;font-size:14px}
-.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;background:linear-gradient(165deg,#3a2c10,#171208);border:1px solid #e8b33d}
+.cat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;cursor:pointer;font-size:14px}
+.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;border:1px solid #e8b33d}
 .row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
-.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:11px 0}
-.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d;flex:none;background:#241c11}
-.avatarBox{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);border:2px solid #e8b33d;flex:none}
+.line{display:flex;justify-content:space-between;border-bottom:1px solid #4a3a17;padding:11px 0}
+.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d;flex:none}
+.avatarBox{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1c1202;background:#e8b33d;flex:none}
 .photoPick{text-align:center}.photoPick img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d}
 .offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#5a430c,#171208);border:1px solid #e8b33d;margin:12px 0}
-.badge{background:linear-gradient(180deg,#fff0b8,#d99a16);color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
+.badge{background:#e8b33d;color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
 .stars{font-size:44px;text-align:center;color:#5a4718;cursor:pointer}.stars .on{color:#ffc93d}
-img.fault{width:100%;border-radius:14px;margin:8px 0}a{text-decoration:none}
-.wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d 55%,#a9760c);color:#241a05;border-radius:24px;padding:22px;margin:12px 0}
-</style></head><body><div class="wrap">
+img.fault{width:100%;border-radius:14px}a{text-decoration:none}
+.wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d,#a9760c);color:#241a05;border-radius:24px;padding:22px;margin:12px 0}
+</style>
+<script>
+function go(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
+document.getElementById(id).classList.add("on");window.scrollTo(0,0)}
+function preview(input,imgId){if(input.files[0])document.getElementById(imgId).src=URL.createObjectURL(input.files[0])}
+</script>
+</head><body><div class="wrap">
 <div class="logo" onclick="goHome()">الصنيعي</div>
 <p class="center muted" id="net">جارٍ الاتصال بقاعدة البيانات...</p>
 
@@ -47,15 +50,7 @@ img.fault{width:100%;border-radius:14px;margin:8px 0}a{text-decoration:none}
 <div class="card role" onclick="go('clientAuth')"><div class="ic"><i class="fa-solid fa-user"></i></div>
 <h2>أنا عميل</h2><div class="muted">أحتاج إلى فني لإصلاح عطل</div></div>
 <div class="card role" onclick="go('techAuth')"><div class="ic"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div>
-<button class="btn2" onclick="go('adminAuth')"><i class="fa-solid fa-lock gold"></i> دخول الإدارة</button></section>
-
-<section id="adminAuth" class="screen">
-<div class="head"><button class="back" onclick="go('role')">›</button><h1>دخول الإدارة</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div class="card"><label>رقم هاتف الإدارة</label>
-<input id="aPhone" type="tel" placeholder="01xxxxxxxxx">
-<button class="btn" onclick="loginAdmin()">دخول <span class="arr">‹</span></button></div></section>
+<h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div></section>
 
 <section id="clientAuth" class="screen">
 <div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب العميل</h1><span class="sp"></span></div>
@@ -89,8 +84,7 @@ img.fault{width:100%;border-radius:14px;margin:8px 0}a{text-decoration:none}
 <input placeholder="ابحث عن خدمة..." oninput="searchJobs(this.value)">
 <div class="offer"><span class="badge">عرض اليوم</span><h2>خصم 20% على أول طلب</h2>
 <div class="muted">فنيون موثّقون • سعر ثابت بعد المعاينة • ضمان على العمل</div></div>
-<h3>اختر الخدمة</h3><div class="cats" id="cats"></div>
-<div id="myReq"></div>
+<h3>اختر الخدمة</h3><div class="cats" id="cats"></div><div id="myReq"></div>
 <button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 
 <section id="list" class="screen">
@@ -103,7 +97,7 @@ img.fault{width:100%;border-radius:14px;margin:8px 0}a{text-decoration:none}
 <div class="head"><button class="back" onclick="go('list')">›</button><h1>طلب الخدمة</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
 <div id="techCard"></div><div class="card">
-<label>وصف العطل</label><textarea id="rDesc" placeholder="اكتب وصفاً مختصراً للعطل..."></textarea>
+<label>وصف العطل</label><textarea id="rDesc"></textarea>
 <label>صورة العطل (اختياري)</label><input id="rPhoto" type="file" accept="image/*" onchange="preview(this,'rPrev')">
 <img class="fault" id="rPrev">
 <label>العنوان بالتفصيل</label><input id="rArea">
@@ -121,33 +115,32 @@ img.fault{width:100%;border-radius:14px;margin:8px 0}a{text-decoration:none}
 <button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 
 <section id="admin" class="screen">
-<div class="head"><span class="sp"></span><h1>لوحة الإدارة</h1><span class="sp"></span></div>
+<div class="head"><span class="sp"></span><h1>حساب المالك</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="adminBox"></div>
+<div id="adminMe"></div><div id="adminBox"></div>
 <button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const ADMIN_PHONE="01148383827";
-firebase.initializeApp({
- apiKey:"AIzaSyCkZYpAJ1yrg6suNRilrR-3umt4MWqW4MU",
+let db=null;
+try{
+ firebase.initializeApp({apiKey:"AIzaSyCkZYpAJ1yrg6suNRilrR-3umt4MWqW4MU",
  authDomain:"alsanayie.firebaseapp.com",projectId:"alsanayie",
- storageBucket:"alsanayie.firebasestorage.app",
- messagingSenderId:"386859628043",
- appId:"1:386859628043:web:dc81082062575ab91ff90e",
- measurementId:"G-6LEMHEWD8T"});
-const db=firebase.firestore();
+ storageBucket:"alsanayie.firebasestorage.app",messagingSenderId:"386859628043",
+ appId:"1:386859628043:web:dc81082062575ab91ff90e",measurementId:"G-6LEMHEWD8T"});
+ db=firebase.firestore();
+}catch(e){document.getElementById("net").textContent="Firebase مش محمل، اتأكد من النت واعمل تحديث"}
 const jobs=[["سباكة","fa-faucet-drip"],["كهرباء","fa-bolt"],["نجارة","fa-hammer"],["نقاشة","fa-paint-roller"],["سيراميك","fa-border-all"],["محارة","fa-trowel"],["جبس بورد","fa-layer-group"],["رخام","fa-gem"],["ألوميتال","fa-door-closed"],["زجاج","fa-window-maximize"],["حدادة","fa-fire"],["تكييف","fa-snowflake"],["غسالات","fa-soap"],["ثلاجات","fa-temperature-low"],["سخانات","fa-fire-flame-curved"],["أجهزة","fa-plug"],["دش","fa-satellite-dish"],["كاميرات","fa-video"],["تنجيد","fa-couch"],["نقل عفش","fa-truck"],["تنظيف","fa-broom"],["مكافحة حشرات","fa-bug"],["عزل","fa-shield-halved"],["أخرى","fa-screwdriver-wrench"]];
 let me=JSON.parse(localStorage.getItem("me")||"null"),users=[],reqs=[],curJob="",curTech="",rate=5;
-cats.innerHTML=jobs.map(j=>`<div class="cat" data-j="${j[0]}" onclick="openJob('${j[0]}')"><span><i class="fa-solid ${j[1]}"></i></span>${j[0]}</div>`).join("");
-wJob.innerHTML=jobs.map(j=>`<option>${j[0]}</option>`).join("");
+document.getElementById("cats").innerHTML=jobs.map(j=>`<div class="cat" data-j="${j[0]}" onclick="openJob('${j[0]}')"><span><i class="fa-solid ${j[1]}"></i></span>${j[0]}</div>`).join("");
+document.getElementById("wJob").innerHTML=jobs.map(j=>`<option>${j[0]}</option>`).join("");
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function clean(p){return String(p).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")}
-function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");scrollTo(0,0)}
 function goHome(){go(!me?"role":me.role=="client"?"home":me.role=="tech"?"techHome":"admin")}
 function logout(){me=null;localStorage.removeItem("me");go("role")}
 function searchJobs(v){document.querySelectorAll(".cat").forEach(c=>c.style.display=c.dataset.j.includes(v.trim())?"":"none")}
-function preview(input,imgId){if(input.files[0])document.getElementById(imgId).src=URL.createObjectURL(input.files[0])}
-function photoData(input){
- return new Promise(res=>{
-  let f=input.files[0];if(!f)return res("");
+function photoData(input){return new Promise(res=>{let f=input.files[0];if(!f)return res("");
+ let img=new Image();img.onload=()=>{let s=Math.min(1,

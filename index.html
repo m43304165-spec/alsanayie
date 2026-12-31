@@ -28,7 +28,7 @@ input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;co
 .line{display:flex;justify-content:space-between;border-bottom:1px solid #4a3a17;padding:11px 0}
 .avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d;flex:none}
 .avatarBox{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1c1202;background:#e8b33d;flex:none}
-.photoPick{text-align:center}.photoPick img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d}
+.photoPick{text-align:center}.photoPick img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d}
 .offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#5a430c,#171208);border:1px solid #e8b33d;margin:12px 0}
 .badge{background:#e8b33d;color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
 .stars{font-size:44px;text-align:center;color:#5a4718;cursor:pointer}.stars .on{color:#ffc93d}
@@ -56,19 +56,19 @@ function preview(input,imgId){if(input.files[0])document.getElementById(imgId).s
 <div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب العميل</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
 <div class="card">
-<div class="photoPick"><img id="uPrev" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
-<label>صورتك الشخصية</label><input id="uPhoto" type="file" accept="image/*" onchange="preview(this,'uPrev')"></div>
 <label>الاسم بالكامل</label><input id="uName">
 <label>رقم الهاتف</label><input id="uPhone" type="tel" placeholder="01xxxxxxxxx">
 <label>المحافظة والمنطقة</label><input id="uArea">
-<button class="btn" onclick="reg('client')">إنشاء حساب / دخول <span class="arr">‹</span></button></div></section>
+<button class="btn" onclick="reg('client')">إنشاء حساب / دخول <span class="arr">‹</span></button>
+<p class="muted center">الصورة اختيارية، تقدر تضيفها بعدين من ملفك الشخصي</p></div></section>
 
 <section id="techAuth" class="screen">
 <div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب الصنيعي</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
 <div class="card">
 <div class="photoPick"><img id="wPrev" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
-<label>صورتك الشخصية، هتظهر للعملاء</label><input id="wPhoto" type="file" accept="image/*" onchange="preview(this,'wPrev')"></div>
+<label>صورتك الشخصية، هتظهر للعملاء</label>
+<input id="wPhoto" type="file" accept="image/*" onchange="preview(this,'wPrev')"></div>
 <label>الاسم بالكامل</label><input id="wName">
 <label>رقم الهاتف</label><input id="wPhone" type="tel" placeholder="01xxxxxxxxx">
 <label>المهنة</label><select id="wJob"></select>
@@ -81,10 +81,17 @@ function preview(input,imgId){if(input.files[0])document.getElementById(imgId).s
 <div class="head"><span class="sp"></span><h1>الرئيسية</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
 <div id="meCard"></div>
+<button class="btn2" onclick="openProfile()"><i class="fa-solid fa-user gold"></i> ملفي الشخصي</button>
 <input placeholder="ابحث عن خدمة..." oninput="searchJobs(this.value)">
 <div class="offer"><span class="badge">عرض اليوم</span><h2>خصم 20% على أول طلب</h2>
 <div class="muted">فنيون موثّقون • سعر ثابت بعد المعاينة • ضمان على العمل</div></div>
 <h3>اختر الخدمة</h3><div class="cats" id="cats"></div><div id="myReq"></div>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+
+<section id="profile" class="screen">
+<div class="head"><button class="back" onclick="goHome()">›</button><h1>الملف الشخصي</h1><span class="sp"></span></div>
+<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+<div id="profileBox"></div>
 <button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 
 <section id="list" class="screen">
@@ -109,6 +116,7 @@ function preview(input,imgId){if(input.files[0])document.getElementById(imgId).s
 <div class="head"><span class="sp"></span><h1>طلباتي</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
 <div id="techMe"></div>
+<button class="btn2" onclick="openProfile()"><i class="fa-solid fa-user gold"></i> ملفي الشخصي</button>
 <div class="card line"><span>متاح لاستقبال الطلبات</span>
 <button class="btn2" style="width:auto" id="availBtn" onclick="toggleAvail()">متاح ●</button></div>
 <div id="techBox"></div><div id="walletBox"></div>
@@ -117,7 +125,9 @@ function preview(input,imgId){if(input.files[0])document.getElementById(imgId).s
 <section id="admin" class="screen">
 <div class="head"><span class="sp"></span><h1>حساب المالك</h1><span class="sp"></span></div>
 <div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="adminMe"></div><div id="adminBox"></div>
+<div id="adminMe"></div>
+<button class="btn2" onclick="openProfile()"><i class="fa-solid fa-user gold"></i> ملفي الشخصي</button>
+<div id="adminBox"></div>
 <button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 </div>
 
@@ -143,4 +153,32 @@ function goHome(){go(!me?"role":me.role=="client"?"home":me.role=="tech"?"techHo
 function logout(){me=null;localStorage.removeItem("me");go("role")}
 function searchJobs(v){document.querySelectorAll(".cat").forEach(c=>c.style.display=c.dataset.j.includes(v.trim())?"":"none")}
 function photoData(input){return new Promise(res=>{let f=input.files[0];if(!f)return res("");
- let img=new Image();img.onload=()=>{let s=Math.min(1,
+ let img=new Image();img.onload=()=>{let s=Math.min(1,320/Math.max(img.width,img.height));
+ let c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;
+ c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};
+ img.onerror=()=>res("");img.src=URL.createObjectURL(f)})}
+function avatar(w){return w.photo?`<img class="avatar" src="${w.photo}">`:`<div class="avatarBox">${esc((w.name||"؟")[0])}</div>`}
+function roleName(w){return w.role=="admin"?"المالك":w.role=="tech"?(w.job||"صنيعي"):"عميل"}
+function userCard(w){return `<div class="card"><div class="row">${avatar(w)}
+ <div><h3 style="margin:0">${esc(w.name)} <span class="gold"><i class="fa-solid fa-circle-check"></i></span></h3>
+ <div class="muted">${esc(roleName(w))} ${w.exp?"• خبرة "+w.exp+" سنوات":""} • ${esc(w.area||"")}</div>
+ <div class="gold">${w.rate?"★ "+(+w.rate).toFixed(1)+" ("+(w.reviews||0)+" تقييم)":""}</div></div></div></div>`}
+function openProfile(){
+ if(!me)return go("role");
+ let mine=reqs.filter(r=>r.clientPhone==me.phone||r.techPhone==me.phone);
+ profileBox.innerHTML=`
+ <div class="card"><div class="photoPick">
+ ${me.photo?`<img id="pPrev" src="${me.photo}">`:`<img id="pPrev" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">`}
+ <h2 style="margin:8px 0 0">${esc(me.name)}</h2>
+ <div class="gold">${esc(roleName(me))}</div>
+ <label>${me.photo?"تغيير الصورة":"إضافة صورة (اختياري)"}</label>
+ <input id="pPhoto" type="file" accept="image/*" onchange="preview(this,'pPrev')"></div>
+ <div class="line"><span>رقم الهاتف</span><b>${esc(me.phone)}</b></div>
+ <div class="line"><span>نوع الحساب</span><b>${esc(roleName(me))}</b></div>
+ ${me.role=="tech"?`
+ <div class="line"><span>التقييم</span><b class="gold">${me.rate?"★ "+(+me.rate).toFixed(1)+" ("+(me.reviews||0)+")":"بدون تقييم بعد"}</b></div>
+ <div class="line"><span>حالة الحساب</span><b>${me.ok?"مفعّل ✓":"بانتظار موافقة الإدارة"}</b></div>
+ <div class="line"><span>المحفظة</span><b class="gold">${me.balance||0} جنيهاً</b></div>`:""}
+ <div class="line"><span>طلباتي</span><b>${mine.length}</b></div>
+ <label>الاسم بالكامل</label><input id="pName" value="${esc(me.name)}">
+ <label>${me.role=="tech"?"مناطق العمل":"المحافظة والمنطقة"}</label>

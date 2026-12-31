@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الصنيعي | خدماتك في مكان واحد</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#10100f;
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#191813;
+ padding:22px;
+ border-bottom:1px solid #b89443;
+}
+.logo{
+ color:#d6ad55;
+ font-size:32px;
+ font-weight:bold;
+ text-align:center;
+}
+header p{
+ text-align:center;
+ color:#bbb;
+ margin-bottom:0;
+}
+.hero{
+ padding:35px 20px;
+ text-align:center;
+}
+.hero h1{
+ font-size:27px;
+ line-height:1.6;
+}
+.hero span{color:#d6ad55}
+.hero p{color:#aaa}
+.container{
+ padding:15px;
+ max-width:800px;
+ margin:auto;
+}
+h2{color:#d6ad55}
+.services{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.service{
+ background:#201f1a;
+ border:1px solid #49412e;
+ border-radius:15px;
+ padding:20px 10px;
+ color:white;
+ text-align:center;
+ cursor:pointer;
+}
+.service:focus,.service:hover,.service.selected{
+ border-color:#e0b64e;
+ background:#302919;
+}
+.service .icon{
+ font-size:32px;
+ display:block;
+ margin-bottom:8px;
+}
+.service strong{font-size:16px}
+.form{
+ margin-top:30px;
+ padding:20px;
+ background:#201f1a;
+ border-radius:15px;
+ border:1px solid #51452c;
+}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ background:#111;
+ color:white;
+ border:1px solid #625536;
+ border-radius:9px;
+ font-size:15px;
+}
+button.main{
+ width:100%;
+ padding:15px;
+ background:#d6ad55;
+ color:#17130a;
+ border:0;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:17px;
+ cursor:pointer;
+}
+.hidden{display:none}
+#result{
+ color:#e4c16f;
+ margin-top:15px;
+ line-height:1.8;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#999;
+ border-top:1px solid #393326;
+ margin-top:35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦ الصنيعي ✦</div>
+ <p>خدمات منزلية بثقة واحتراف</p>
+</header>
+
+<section class="hero">
+ <h1>
+ عندك عطل في البيت؟<br>
+ <span>الصنيعي يوصّلك بالمحترف المناسب</span>
+ </h1>
+ <p>اختار الخدمة وحدد المشكلة وابدأ طلبك</p>
+</section>
+
+<main class="container">
+
+<h2>اختار الخدمة اللي محتاجها</h2>
+
+<div class="services">
+
+<button class="service" data-service="سباكة">
+<span class="icon">🚰</span>
+<strong>سباكة</strong>
+</button>
+
+<button class="service" data-service="كهرباء">
+<span class="icon">💡</span>
+<strong>كهرباء</strong>
+</button>
+
+<button class="service" data-service="نجارة">
+<span class="icon">🪚</span>
+<strong>نجارة</strong>
+</button>
+
+<button class="service" data-service="تكييف">
+<span class="icon">❄️</span>
+<strong>تكييف</strong>
+</button>
+
+<button class="service" data-service="نقاشة">
+<span class="icon">🖌️</span>
+<strong>نقاشة</strong>
+</button>
+
+<button class="service" data-service="أجهزة منزلية">
+<span class="icon">🧰</span>
+<strong>أجهزة منزلية</strong>
+</button>
+
+</div>
+
+<div class="form hidden" id="request">
+
+<h2>تفاصيل طلبك</h2>
+
+<p id="selected"></p>
+
+<label>حدد العطل</label>
+<textarea id="problem" placeholder="اشرح المشكلة بالتفصيل"></textarea>
+
+<label>المحافظة والمنطقة</label>
+<input id="area" placeholder="مثال: القاهرة - مدينة نصر">
+
+<label>رقم الهاتف</label>
+<input id="phone" type="tel" placeholder="01xxxxxxxxx">
+
+<button class="main" onclick="sendRequest()">
+ تأكيد بيانات الطلب
+</button>
+
+<div id="result"></div>
+
+</div>
+
+</main>
+
+<footer>
+© 2026 الصنيعي - جميع الحقوق محفوظة
+</footer>
+
+<script>
+let chosenService="";
+
+document.querySelectorAll(".service").forEach(button=>{
+ button.addEventListener("click",()=>{
+  chosenService=button.dataset.service;
+
+  document.querySelectorAll(".service").forEach(b=>{
+   b.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  document.getElementById("request").classList.remove("hidden");
+
+  document.getElementById("selected").textContent=
+  "الخدمة المختارة: "+chosenService;
+
+  document.getElementById("request").scrollIntoView({
+   behavior:"smooth"
+  });
+ });
+});
+
+function sendRequest(){
+
+ let problem=document.getElementById("problem").value.trim();
+ let area=document.getElementById("area").value.trim();
+ let phone=document.getElementById("phone").value.trim();
+
+ if(!chosenService || !problem || !area || !phone){
+  alert("من فضلك أكمل جميع البيانات");
+  return;
+ }
+
+ if(!/^01[0-9]{9}$/.test(phone)){
+  alert("اكتب رقم هاتف مصري صحيح مكون من 11 رقمًا");
+  return;
+ }
+
+ document.getElementById("result").textContent=
+ "تم إدخال بيانات طلبك بنجاح في النسخة التجريبية. لم يتم إرسال الطلب إلى صنايعي حتى الآن.";
+}
+</script>
+
+</body>
+</html>

@@ -6,26 +6,26 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{box-sizing:border-box;font-family:Cairo,Arial}
-body{margin:0;color:#f7ecd2;min-height:100vh;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),repeating-linear-gradient(45deg,#e8b33d08 0 2px,transparent 2px 26px),#080706}
+body{margin:0;color:#f7ecd2;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),repeating-linear-gradient(45deg,#e8b33d08 0 2px,transparent 2px 26px),#080706}
 .wrap{max-width:520px;margin:auto;padding:14px 16px 40px;border-left:1px solid #8a6a2544;border-right:1px solid #8a6a2544;min-height:100vh}
 .logo{text-align:center;font-size:42px;font-weight:900;background:linear-gradient(180deg,#fff3c4,#e8b33d 55%,#9a6d10);-webkit-background-clip:text;color:transparent}
 .head{display:flex;align-items:center;justify-content:space-between}
 .back{width:46px;height:46px;border-radius:50%;border:1.5px solid #e8b33d;background:#14110c;color:#e8b33d;font-size:22px}
-.head h1{font-size:28px;margin:6px 0;color:#fff}.sp{width:46px}
+.head h1{font-size:27px;margin:6px 0;color:#fff}.sp{width:46px}
 .divider{text-align:center;color:#e8b33d;margin:2px 0 14px}
 .divider:before,.divider:after{content:"";display:inline-block;vertical-align:middle;width:34%;height:1px;background:linear-gradient(90deg,transparent,#e8b33d);margin:0 10px}
 .card{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 24px #000}
 .gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}.green{color:#3ddc84}.red{color:#ff6b6b}
 input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:14px;font-size:16px}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d 50%,#b57f0e);color:#1c1202;font-size:19px;font-weight:900;margin:8px 0;cursor:pointer}
-.btn2{width:100%;padding:14px;border-radius:16px;background:linear-gradient(180deg,#241c11,#100e0a);color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
-.btnRed{width:100%;padding:15px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1.5px solid #a33;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
+.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d 50%,#b57f0e);color:#1c1202;font-size:18px;font-weight:900;margin:8px 0;cursor:pointer}
+.btn2{width:100%;padding:14px;border-radius:16px;background:#14110c;color:#fff;border:1px solid #b08a34;font-size:16px;font-weight:800;margin:6px 0;cursor:pointer}
+.btnRed{width:100%;padding:15px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1.5px solid #a33;font-size:16px;font-weight:800;margin:6px 0;cursor:pointer}
 .role{padding:24px;text-align:center;cursor:pointer}
 .ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);box-shadow:0 0 36px #e8b33d77}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;color:#fff;cursor:pointer;font-size:14px}
-.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;background:linear-gradient(165deg,#3a2c10,#171208);border:1px solid #e8b33d}
+.cat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;color:#fff;cursor:pointer;font-size:14px}
+.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;background:#171208;border:1px solid #e8b33d}
 .screen{display:none}.screen.on{display:block}
 .line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:11px 0}
 .ibox{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;background:#171208;border:1px solid #e8b33d;color:#e8b33d;flex:none}
@@ -45,9 +45,12 @@ input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;co
 .wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d 55%,#a9760c);color:#241a05;border-radius:24px;padding:22px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:16px;text-align:center}
-.stat b{font-size:30px;color:#e8b33d;display:block}
+.stat b{font-size:28px;color:#e8b33d;display:block}
 .badge{background:#e8b33d;color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
 img.prev{width:100%;border-radius:14px}
+.msg{padding:10px 14px;border-radius:16px;margin:6px 0;max-width:85%}
+.msg.me{background:#e8b33d;color:#1c1202;margin-right:auto}
+.msg.him{background:#241c11}
 #toast{position:fixed;top:16px;right:50%;transform:translateX(50%) translateY(-90px);background:#171208;border:1px solid #e8b33d;color:#fff;padding:12px 20px;border-radius:30px;z-index:99;transition:.3s}
 #toast.show{transform:translateX(50%)}
 </style></head><body>
@@ -65,14 +68,14 @@ img.prev{width:100%;border-radius:14px}
 <button class="btn" onclick="go('clientReg')">حساب جديد ‹</button>
 <div class="card"><h3>عندي حساب، تسجيل دخول</h3>
 <input id="uLoginPhone" type="tel" placeholder="رقم الهاتف"><input id="uLoginPass" type="password" placeholder="كلمة السر">
-<button class="btn2" onclick="login()">دخول</button></div></section>
+<button class="btn2" onclick="login('u')">دخول</button></div></section>
 
 <section id="techAuth" class="screen">
 <div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب الصنيعي</h1><span class="sp"></span></div><div class="divider">🔧</div>
 <button class="btn" onclick="go('techReg')">طلب انضمام جديد ‹</button>
 <div class="card"><h3>عندي حساب، تسجيل دخول</h3>
 <input id="wLoginPhone" type="tel" placeholder="رقم الهاتف"><input id="wLoginPass" type="password" placeholder="كلمة السر">
-<button class="btn2" onclick="loginTech()">دخول</button></div></section>
+<button class="btn2" onclick="login('w')">دخول</button></div></section>
 
 <section id="clientReg" class="screen">
 <div class="head"><button class="back" onclick="go('clientAuth')">›</button><h1>بيانات العميل</h1><span class="sp"></span></div><div class="divider">🔧</div>
@@ -86,12 +89,14 @@ img.prev{width:100%;border-radius:14px}
 <div class="head"><button class="back" onclick="go('techAuth')">›</button><h1>طلب انضمام صنيعي</h1><span class="sp"></span></div><div class="divider">🔧</div>
 <div class="card"><input id="wName" placeholder="الاسم بالكامل">
 <input id="wPhone" type="tel" placeholder="رقم الهاتف 01xxxxxxxxx">
+<input id="wNid" inputmode="numeric" maxlength="14" placeholder="الرقم القومي 14 رقم">
 <select id="wJob"></select><input id="wArea" placeholder="مناطق العمل">
 <input id="wExp" type="number" min="0" max="60" placeholder="سنوات الخبرة">
-<label>صورة بطاقة الهوية للتوثيق</label><input type="file" accept="image/*" onchange="prevId.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prevId">
+<label>صورة بطاقة الهوية للتوثيق</label>
+<input type="file" accept="image/*" onchange="prevId.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prevId">
 <input id="wPass" type="password" placeholder="كلمة السر 6 أو أكتر">
 <button class="btn" onclick="regTech()">إرسال طلب الانضمام ‹</button>
-<p class="muted center">لن يظهر حسابك للعملاء إلا بعد موافقة الإدارة</p></div></section>
+<p class="muted center">حساب واحد لكل رقم قومي، ولن تظهر للعملاء إلا بعد موافقة الإدارة</p></div></section>
 
 <section id="home" class="screen">
 <div class="head"><span class="sp"></span><h1>الرئيسية</h1><span class="sp"></span></div><div class="divider">🔧</div>
@@ -103,7 +108,68 @@ img.prev{width:100%;border-radius:14px}
 <div class="muted">فنيون موثّقون • سعر ثابت بعد المعاينة • ضمان على العمل</div></div>
 <h3>اختر الخدمة</h3><div class="cats" id="cats"></div>
 <button class="btn2" onclick="checkOrder()">متابعة طلبي الحالي</button>
+<button class="btn2" onclick="showHistory()">سجل طلباتي</button>
+<div id="historyBox"></div>
+<button class="btn2" onclick="editMe()">تعديل بياناتي وعنواني</button>
 <button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 
 <section id="list" class="screen">
-<div
+<div class="head"><button class="back" onclick="go('home')">›</button><h1 id="listTitle"></h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div id="listBox"></div></section>
+
+<section id="request" class="screen">
+<div class="head"><button class="back" onclick="go('list')">›</button><h1>طلب الخدمة</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div id="techCard"></div>
+<div class="card"><textarea id="rDesc" placeholder="وصف العطل"></textarea>
+<label>صور العطل (اختياري)</label>
+<input type="file" accept="image/*" onchange="prev.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prev">
+<input id="rArea" placeholder="العنوان بالتفصيل">
+<div class="row"><input id="rDate" type="date"><input id="rTime" type="time"></div>
+<select id="rPay"><option>نقداً</option><option>إلكتروني</option></select>
+<input id="rNote" placeholder="ملاحظات إضافية للصنيعي">
+<div class="srow"><span class="ibox"><i class="fa-solid fa-money-bill-wave"></i></span>
+<div>رسوم المعاينة<br><span class="muted">تُدفع عند وصول الفني وتُخصم من السعر النهائي</span></div>
+<b class="gold" style="margin-right:auto;font-size:24px">100 جنيهاً</b></div>
+<button class="btn" onclick="reviewReq()">مراجعة الطلب ‹</button></div></section>
+
+<section id="review" class="screen">
+<div class="head"><button class="back" onclick="go('request')">›</button><h1>مراجعة الطلب</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div id="reviewBox"></div><button class="btn" onclick="sendRequest()">تأكيد الطلب ‹</button></section>
+
+<section id="wait" class="screen">
+<div class="head"><button class="back" onclick="go('home')">›</button><h1>انتظار القبول</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div class="circleTimer" id="cTimer"><span class="muted">الوقت المتبقي لقبول الفني</span><b id="cTime">02:00</b><span class="muted">دقيقة</span></div>
+<p class="center">جارٍ إرسال طلبك إلى الصنيعي الذي اخترته...</p><div class="card" id="waitSteps"></div>
+<button class="btn" onclick="checkOrder()">تحديث حالة الطلب ‹</button>
+<button class="btnRed" onclick="cancelReq()">✕ إلغاء الطلب</button></section>
+
+<section id="track" class="screen">
+<div class="head"><button class="back" onclick="go('home')">›</button><h1>التتبع بعد القبول</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div id="trackBox"></div></section>
+
+<section id="approve" class="screen">
+<div class="head"><button class="back" onclick="go('home')">›</button><h1>الموافقة على السعر</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<p class="center muted">عاين الفني العطل، راجع تفاصيل العمل والسعر قبل أن تبدأ</p><div id="approveBox"></div></section>
+
+<section id="chat" class="screen">
+<div class="head"><button class="back" onclick="checkOrder()">›</button><h1>المحادثة</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div id="chatBox"></div>
+<div class="row"><input id="chatTxt" placeholder="اكتب رسالة"><button class="btn" style="width:auto" onclick="sendMsg()">إرسال</button></div></section>
+
+<section id="done" class="screen">
+<div class="center gold" style="font-size:76px"><i class="fa-solid fa-circle-check"></i></div>
+<div class="head"><span class="sp"></span><h1>اكتمل <span class="gold">العمل</span></h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div id="doneBox"></div>
+<div class="card"><h3 class="center">قيّم تجربتك</h3><div class="stars" id="stars"></div>
+<textarea id="rateTxt" placeholder="اكتب رأيك..."></textarea></div>
+<button class="btn" onclick="sendRate()">إرسال التقييم ‹</button>
+<button class="btn2" onclick="complaint()">تقديم شكوى (خلال 48 ساعة)</button>
+<button class="btn2" onclick="refund()">طلب استرداد أموال</button>
+<button class="btn2" onclick="go('home')">الرئيسية</button></section>
+
+<section id="techHome" class="screen">
+<div class="head"><span class="sp"></span><h1>طلب جديد</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div class="card line"><span>متاح لاستقبال الطلبات</span>
+<button class="btn2" style="width:auto" id="availBtn" onclick="toggleAvail()">متاح ●</button></div>
+<div class="card center"><div class="muted">ينتهي القبول خلال</div>
+<div class="timer" id="timer">02:00</div><div class="bar"><i id="bar" style="width:100%"></

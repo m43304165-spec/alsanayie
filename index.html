@@ -1,245 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الصنيعي | خدماتك في مكان واحد</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصنايعي</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#10100f;
- color:white;
- font-family:Tahoma,Arial,sans-serif;
-}
-header{
- background:#191813;
- padding:22px;
- border-bottom:1px solid #b89443;
-}
-.logo{
- color:#d6ad55;
- font-size:32px;
- font-weight:bold;
- text-align:center;
-}
-header p{
- text-align:center;
- color:#bbb;
- margin-bottom:0;
-}
-.hero{
- padding:35px 20px;
- text-align:center;
-}
-.hero h1{
- font-size:27px;
- line-height:1.6;
-}
-.hero span{color:#d6ad55}
-.hero p{color:#aaa}
-.container{
- padding:15px;
- max-width:800px;
- margin:auto;
-}
-h2{color:#d6ad55}
-.services{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.service{
- background:#201f1a;
- border:1px solid #49412e;
- border-radius:15px;
- padding:20px 10px;
- color:white;
- text-align:center;
- cursor:pointer;
-}
-.service:focus,.service:hover,.service.selected{
- border-color:#e0b64e;
- background:#302919;
-}
-.service .icon{
- font-size:32px;
- display:block;
- margin-bottom:8px;
-}
-.service strong{font-size:16px}
-.form{
- margin-top:30px;
- padding:20px;
- background:#201f1a;
- border-radius:15px;
- border:1px solid #51452c;
-}
-input,textarea,select{
- width:100%;
- padding:13px;
- margin:8px 0 15px;
- background:#111;
- color:white;
- border:1px solid #625536;
- border-radius:9px;
- font-size:15px;
-}
-button.main{
- width:100%;
- padding:15px;
- background:#d6ad55;
- color:#17130a;
- border:0;
- border-radius:10px;
- font-weight:bold;
- font-size:17px;
- cursor:pointer;
-}
-.hidden{display:none}
-#result{
- color:#e4c16f;
- margin-top:15px;
- line-height:1.8;
-}
-footer{
- text-align:center;
- padding:25px;
- color:#999;
- border-top:1px solid #393326;
- margin-top:35px;
-}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7}
+header{background:linear-gradient(135deg,#0d6efd,#6610f2);color:#fff;padding:28px 15px;text-align:center}
+.wrap{max-width:900px;margin:auto;padding:15px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:12px;font-size:16px}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.cats button{border:none;padding:10px 16px;border-radius:30px;background:#fff;font-weight:bold;white-space:nowrap}
+.cats button.on{background:#0d6efd;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 10px #0002;position:relative}
+.av{width:55px;height:55px;border-radius:50%;background:#0d6efd;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.job{color:#0d6efd;font-weight:bold}.muted{color:#666}
+.row{display:flex;gap:8px;margin-top:10px}
+.row a,.row button{flex:1;text-align:center;padding:11px;border-radius:10px;color:#fff;text-decoration:none;font-weight:bold;border:none}
+.call{background:#0d6efd}.wa{background:#25d366}.del{background:#dc3545}.fav{background:#ffc107;color:#000!important}
+.favBtn{position:absolute;top:12px;left:12px;background:none;border:none;font-size:24px}
+.add{background:#fff;border-radius:16px;padding:16px;margin:18px 0}
+.add button{width:100%;padding:14px;border:none;border-radius:12px;background:#6610f2;color:#fff;font-size:17px;font-weight:bold}
+.empty{text-align:center;color:#666;padding:30px}
 </style>
 </head>
-
 <body>
+<header><h1>🔧 الصنايعي</h1><p>ضيف نفسك وخلي الناس توصلك</p></header>
+<div class="wrap">
+<input id="search" placeholder="🔍 ابحث بالاسم أو المهنة أو المنطقة" oninput="show()">
+<div class="cats" id="cats"></div>
+<div class="grid" id="list"></div>
 
-<header>
- <div class="logo">✦ الصنيعي ✦</div>
- <p>خدمات منزلية بثقة واحتراف</p>
-</header>
-
-<section class="hero">
- <h1>
- عندك عطل في البيت؟<br>
- <span>الصنيعي يوصّلك بالمحترف المناسب</span>
- </h1>
- <p>اختار الخدمة وحدد المشكلة وابدأ طلبك</p>
-</section>
-
-<main class="container">
-
-<h2>اختار الخدمة اللي محتاجها</h2>
-
-<div class="services">
-
-<button class="service" data-service="سباكة">
-<span class="icon">🚰</span>
-<strong>سباكة</strong>
-</button>
-
-<button class="service" data-service="كهرباء">
-<span class="icon">💡</span>
-<strong>كهرباء</strong>
-</button>
-
-<button class="service" data-service="نجارة">
-<span class="icon">🪚</span>
-<strong>نجارة</strong>
-</button>
-
-<button class="service" data-service="تكييف">
-<span class="icon">❄️</span>
-<strong>تكييف</strong>
-</button>
-
-<button class="service" data-service="نقاشة">
-<span class="icon">🖌️</span>
-<strong>نقاشة</strong>
-</button>
-
-<button class="service" data-service="أجهزة منزلية">
-<span class="icon">🧰</span>
-<strong>أجهزة منزلية</strong>
-</button>
-
+<div class="add">
+<h3>➕ ضيف نفسك كصنايعي</h3>
+<input id="name" placeholder="اسمك الحقيقي *">
+<select id="job"></select>
+<input id="area" placeholder="المنطقة / الحي *">
+<input id="phone" placeholder="رقم الموبايل * مثال 01012345678" type="tel">
+<input id="price" placeholder="سعر الكشف أو بداية الشغل (اختياري)">
+<textarea id="desc" placeholder="اكتب خبرتك أو بتشتغل في إيه (اختياري)"></textarea>
+<button onclick="add()">نشر إعلاني</button>
 </div>
-
-<div class="form hidden" id="request">
-
-<h2>تفاصيل طلبك</h2>
-
-<p id="selected"></p>
-
-<label>حدد العطل</label>
-<textarea id="problem" placeholder="اشرح المشكلة بالتفصيل"></textarea>
-
-<label>المحافظة والمنطقة</label>
-<input id="area" placeholder="مثال: القاهرة - مدينة نصر">
-
-<label>رقم الهاتف</label>
-<input id="phone" type="tel" placeholder="01xxxxxxxxx">
-
-<button class="main" onclick="sendRequest()">
- تأكيد بيانات الطلب
-</button>
-
-<div id="result"></div>
-
 </div>
-
-</main>
-
-<footer>
-© 2026 الصنيعي - جميع الحقوق محفوظة
-</footer>
-
 <script>
-let chosenService="";
-
-document.querySelectorAll(".service").forEach(button=>{
- button.addEventListener("click",()=>{
-  chosenService=button.dataset.service;
-
-  document.querySelectorAll(".service").forEach(b=>{
-   b.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
-
-  document.getElementById("request").classList.remove("hidden");
-
-  document.getElementById("selected").textContent=
-  "الخدمة المختارة: "+chosenService;
-
-  document.getElementById("request").scrollIntoView({
-   behavior:"smooth"
-  });
- });
-});
-
-function sendRequest(){
-
- let problem=document.getElementById("problem").value.trim();
- let area=document.getElementById("area").value.trim();
- let phone=document.getElementById("phone").value.trim();
-
- if(!chosenService || !problem || !area || !phone){
-  alert("من فضلك أكمل جميع البيانات");
-  return;
- }
-
- if(!/^01[0-9]{9}$/.test(phone)){
-  alert("اكتب رقم هاتف مصري صحيح مكون من 11 رقمًا");
-  return;
- }
-
- document.getElementById("result").textContent=
- "تم إدخال بيانات طلبك بنجاح في النسخة التجريبية. لم يتم إرسال الطلب إلى صنايعي حتى الآن.";
+const jobs=['سباك','كهربائي','نجار','نقاش','حداد','فني تكييف','مبلط','محارة','ألوميتال','صيانة أجهزة'];
+let current='الكل', favOnly=false;
+let data=JSON.parse(localStorage.getItem('workers')||'[]');
+let favs=JSON.parse(localStorage.getItem('favs')||'[]');
+job.innerHTML=jobs.map(j=>`<option>${j}</option>`).join('');
+cats.innerHTML=['الكل',...jobs,'❤️ المفضلة'].map(j=>`<button onclick="pick('${j}')">${j}</button>`).join('');
+function pick(j){favOnly=(j=='❤️ المفضلة');current=favOnly?'الكل':j;show()}
+function save(){localStorage.setItem('workers',JSON.stringify(data));localStorage.setItem('favs',JSON.stringify(favs))}
+function add(){
+ let n=name.value.trim(),a=area.value.trim(),p=phone.value.trim();
+ if(!n||!a||!p)return alert('اكتب الاسم والمنطقة ورقم الموبايل');
+ if(!/^01[0-9]{9}$/.test(p))return alert('رقم الموبايل غلط، اكتبه 11 رقم يبدأ بـ 01');
+ data.unshift({id:Date.now(),name:n,job:job.value,area:a,phone:p,price:price.value.trim(),desc:desc.value.trim()});
+ save();name.value=area.value=phone.value=price.value=desc.value='';
+ current='الكل';favOnly=false;show();alert('تم نشر إعلانك ✅');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
+function del(id){if(confirm('تحذف الإعلان ده؟')){data=data.filter(w=>w.id!=id);save();show()}}
+function fav(id){favs=favs.includes(id)?favs.filter(f=>f!=id):[...favs,id];save();show()}
+function show(){
+ document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b.textContent==(favOnly?'❤️ المفضلة':current)));
+ let q=search.value.trim();
+ let out=data.filter(w=>(current=='الكل'||w.job==current)&&(!favOnly||favs.includes(w.id))&&(w.name+w.job+w.area).includes(q));
+ list.innerHTML=out.length?out.map(w=>`
+ <div class="card">
+ <button class="favBtn" onclick="fav(${w.id})">${favs.includes(w.id)?'❤️':'🤍'}</button>
+ <div class="av">${w.name[0]}</div><h3>${w.name}</h3>
+ <div class="job">${w.job}</div><div class="muted">📍 ${w.area}</div>
+ ${w.price?`<div>💰 ${w.price}</div>`:''}
+ ${w.desc?`<p class="muted">${w.desc}</p>`:''}
+ <div class="row"><a class="call" href="tel:${w.phone}">📞 اتصال</a>
+ <a class="wa" href="https://wa.me/2${w.phone}" target="_blank">واتساب</a></div>
+ <div class="row"><button class="del" onclick="del(${w.id})">🗑 حذف إعلاني</button></div>
+ </div>`).join('')
+ :'<div class="empty">لسه مفيش صنايعية مضافين<br>كن أول واحد وضيف نفسك من تحت 👇</div>';
+}
+show();
 </script>
-
 </body>
 </html>

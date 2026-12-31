@@ -1,87 +1,272 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الصنايعي</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصنيعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#eef2f7}
-header{background:linear-gradient(135deg,#0d6efd,#6610f2);color:#fff;padding:28px 15px;text-align:center}
-.wrap{max-width:900px;margin:auto;padding:15px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:12px;font-size:16px}
-.cats{display:flex;gap:8px;overflow:auto;padding:10px 0}
-.cats button{border:none;padding:10px 16px;border-radius:30px;background:#fff;font-weight:bold;white-space:nowrap}
-.cats button.on{background:#0d6efd;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 10px #0002;position:relative}
-.av{width:55px;height:55px;border-radius:50%;background:#0d6efd;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
-.job{color:#0d6efd;font-weight:bold}.muted{color:#666}
-.row{display:flex;gap:8px;margin-top:10px}
-.row a,.row button{flex:1;text-align:center;padding:11px;border-radius:10px;color:#fff;text-decoration:none;font-weight:bold;border:none}
-.call{background:#0d6efd}.wa{background:#25d366}.del{background:#dc3545}.fav{background:#ffc107;color:#000!important}
-.favBtn{position:absolute;top:12px;left:12px;background:none;border:none;font-size:24px}
-.add{background:#fff;border-radius:16px;padding:16px;margin:18px 0}
-.add button{width:100%;padding:14px;border:none;border-radius:12px;background:#6610f2;color:#fff;font-size:17px;font-weight:bold}
-.empty{text-align:center;color:#666;padding:30px}
-</style>
-</head>
-<body>
-<header><h1>🔧 الصنايعي</h1><p>ضيف نفسك وخلي الناس توصلك</p></header>
-<div class="wrap">
-<input id="search" placeholder="🔍 ابحث بالاسم أو المهنة أو المنطقة" oninput="show()">
-<div class="cats" id="cats"></div>
-<div class="grid" id="list"></div>
+*{box-sizing:border-box;font-family:Cairo,Arial}
+body{margin:0;background:radial-gradient(circle at top,#2a1d05,#070605 55%);color:#f5e9d0}
+.wrap{max-width:520px;margin:auto;padding:14px 14px 95px}
+.logo{text-align:center;color:#e8b33d;font-size:30px;font-weight:900}
+.title{text-align:center;font-size:30px;font-weight:900;color:#fff}
+.sub{text-align:center;color:#cbb27a}
+.card{background:linear-gradient(160deg,#1c1710,#0d0b08);border:1px solid #8a6a25;border-radius:20px;padding:16px;margin:12px 0}
+.gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}
+input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#100e0a;color:#fff;border:1px solid #8a6a25;border-radius:14px;font-size:16px}
+.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffd76a,#d99a16);color:#171106;font-size:19px;font-weight:900;margin:7px 0}
+.btn2{width:100%;padding:14px;border-radius:16px;background:#14110c;color:#fff;border:1px solid #8a6a25;font-weight:700;margin:6px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.cat{background:#14110c;border:1px solid #8a6a25;border-radius:16px;padding:13px 2px;text-align:center;font-weight:800;color:#fff}
+.cat span{display:block;font-size:30px}
+.screen{display:none}.screen.on{display:block}
+.offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#3a2a08,#14110c);border:1px solid #e8b33d}
+.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:11px 0}
+.radar{width:200px;height:200px;margin:22px auto;border-radius:50%;border:2px solid #e8b33d;position:relative;animation:p 1.6s infinite}
+.radar:before,.radar:after{content:"";position:absolute;inset:30px;border-radius:50%;border:1px solid #8a6a25}
+.radar:after{inset:62px}.radar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px}
+@keyframes p{50%{box-shadow:0 0 45px #e8b33d88}}
+.step{display:flex;gap:12px;align-items:center;padding:10px 0}
+.dot{width:38px;height:38px;border-radius:50%;border:2px solid #8a6a25;display:flex;align-items:center;justify-content:center;flex:none}
+.done .dot{background:#e8b33d;color:#000;font-weight:900}
+.map{height:230px;border-radius:20px;border:1px solid #8a6a25;background:
+linear-gradient(#e8b33d22 1px,transparent 1px),linear-gradient(90deg,#e8b33d22 1px,transparent 1px),#17130c;
+background-size:42px 42px;position:relative;overflow:hidden}
+.pin{position:absolute;font-size:38px}.route{position:absolute;inset:55px 70px;border:3px dashed #e8b33d;border-radius:50%}
+.timer{text-align:center;font-size:48px;font-weight:900;color:#e8b33d;direction:ltr}
+.bar{height:6px;background:#33270f;border-radius:9px}.bar i{display:block;height:100%;background:#e8b33d}
+.price{font-size:44px;font-weight:900;color:#e8b33d}
+.stars{font-size:46px;text-align:center;letter-spacing:6px;color:#5a4718;cursor:pointer}
+.stars .on{color:#ffc93d}
+.wallet{background:linear-gradient(135deg,#ffe08a,#c98a0d);color:#241a05;border-radius:22px;padding:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#14110c;border:1px solid #8a6a25;border-radius:16px;padding:15px;text-align:center}
+.stat b{font-size:28px;color:#e8b33d;display:block}
+nav{position:fixed;bottom:0;right:0;left:0;max-width:520px;margin:auto;background:#0d0b08;border-top:1px solid #8a6a25;display:flex;z-index:9}
+nav button{flex:1;background:none;border:none;color:#cbb27a;padding:10px 2px;font-weight:800;font-size:13px}
+nav button.on{color:#e8b33d}
+.badge{background:#e8b33d;color:#000;border-radius:20px;padding:2px 12px;font-weight:900}
+.green{color:#3ddc84}.red{color:#ff5a5a}
+img.prev{width:100%;border-radius:14px;margin-top:8px}
+</style></head>
+<body><div class="wrap">
+<div class="logo">الصنيعي 🛠️</div>
 
-<div class="add">
-<h3>➕ ضيف نفسك كصنايعي</h3>
-<input id="name" placeholder="اسمك الحقيقي *">
-<select id="job"></select>
-<input id="area" placeholder="المنطقة / الحي *">
-<input id="phone" placeholder="رقم الموبايل * مثال 01012345678" type="tel">
-<input id="price" placeholder="سعر الكشف أو بداية الشغل (اختياري)">
-<textarea id="desc" placeholder="اكتب خبرتك أو بتشتغل في إيه (اختياري)"></textarea>
-<button onclick="add()">نشر إعلاني</button>
+<section id="home" class="screen on">
+<div class="line"><span>📍 موقعك الحالي<br><b id="loc">لم يتم التحديد</b></span>
+<button class="btn2" style="width:auto" onclick="getLoc()">تحديد موقعي</button></div>
+<input id="search" placeholder="🔍 ابحث عن خدمة أو فني..." oninput="showWorkers()">
+<div class="offer"><span class="badge">عرض اليوم</span>
+<h2>خصم 20% على أول طلب</h2><p class="muted">استخدم كود: <b class="gold">أول_طلب</b></p>
+<button class="btn" onclick="go('request',1)">اطلب الآن</button></div>
+<div class="line"><b>خدماتنا</b><span class="gold">عرض الكل</span></div>
+<div class="cats" id="cats"></div>
+<div class="card"><h3>👷 تسجيل فني جديد</h3>
+<input id="wName" placeholder="الاسم الحقيقي"><select id="wJob"></select>
+<input id="wArea" placeholder="المنطقة"><input id="wExp" placeholder="سنين الخبرة" type="number">
+<input id="wPhone" placeholder="رقم الموبايل" type="tel">
+<button class="btn" onclick="addWorker()">تسجيل كفني</button></div>
+<h3>⭐ أفضل الفنيين</h3><div id="workers"></div>
+</section>
+
+<section id="request" class="screen"><div class="title">طلب خدمة</div>
+<p class="sub">املأ البيانات وسيصلك أقرب فني</p>
+<div class="card">
+<label>👤 الاسم</label><input id="cName" placeholder="اكتب اسمك">
+<label>📱 رقم الموبايل</label><input id="rPhone" placeholder="01xxxxxxxxx" type="tel">
+<label>🛠️ نوع الخدمة</label><select id="rJob"></select>
+<label>📄 وصف العطل</label><textarea id="rDesc" placeholder="اكتب وصفًا مختصرًا للعطل..."></textarea>
+<label>📷 صور العطل (اختياري)</label>
+<input type="file" accept="image/*" onchange="preview(this)"><img class="prev" id="prev">
+<label>📍 العنوان</label><input id="rArea" placeholder="المحافظة، الحي، الشارع">
+<button class="btn2" onclick="getLoc()">📍 تحديد موقعي على الخريطة</button>
+<div class="row"><div><label>📅 التاريخ</label><input id="rDate" type="date"></div>
+<div><label>🕐 الوقت</label><input id="rTime" type="time"></div></div>
+<div class="card center">💰 رسوم المعاينة <b class="gold" style="font-size:26px">100 جنيهاً</b><br>
+<span class="muted">تُدفع عند وصول الفني، وتُخصم من السعر النهائي عند التنفيذ</span></div>
+<button class="btn" onclick="sendRequest()">تأكيد الطلب ✔</button>
+<p class="muted center">🛡️ فنيون موثّقون • ضمان على الشغل</p></div>
+</section>
+
+<section id="wait" class="screen"><div class="title">جارٍ البحث عن فني</div>
+<div class="radar"><b>🛠️</b></div>
+<p class="center">يتم إرسال طلبك إلى أقرب الفنيين...</p>
+<div class="card" id="waitSteps"></div>
+<button class="btn2" onclick="cancelReq()">✖ إلغاء الطلب</button>
+<p class="muted center">سيتم إشعارك فور قبول فني لطلبك 🔔</p>
+</section>
+
+<section id="track" class="screen"><div class="title">تتبع الطلب</div><div id="trackBox"></div></section>
+
+<section id="approve" class="screen"><div class="title">الموافقة على السعر</div>
+<p class="sub">عاين الفني العطل، راجع تفاصيل العمل والسعر قبل أن تبدأ 🛡️</p><div id="approveBox"></div></section>
+
+<section id="done" class="screen">
+<div class="center" style="font-size:76px">✔️</div>
+<div class="title">اكتمل <span class="gold">العمل</span></div>
+<p class="sub">تم الانتهاء من تقديم الخدمة بنجاح<br>نتمنى أن تكون راضيًا عن الخدمة</p>
+<div id="doneBox"></div>
+<div class="card"><h3 class="center">قيّم تجربتك</h3>
+<p class="muted center">رأيك يهمنا ويساعدنا على تقديم خدمة أفضل</p>
+<div class="stars" id="stars"></div>
+<div class="row muted"><span>ممتاز</span><span style="text-align:left">ضعيف</span></div>
+<textarea id="review" placeholder="اكتب رأيك... ✏️"></textarea></div>
+<button class="btn" onclick="sendRate()">تأكيد وإرسال التقييم ➤</button>
+<p class="muted center">♡ شكرًا لاستخدامك تطبيق الصنيعي</p>
+</section>
+
+<section id="tech" class="screen"><div class="title">طلب جديد</div>
+<div class="card center"><div class="muted">ينتهي القبول خلال 🕐</div>
+<div class="timer" id="timer">02:00</div><div class="bar"><i id="bar" style="width:100%"></i></div></div>
+<div id="techBox"></div><p class="muted center">🔔 سيصلك إشعار عند وصول طلبات جديدة</p>
+</section>
+
+<section id="wallet" class="screen"><div class="title">محفظتي</div><div id="walletBox"></div></section>
+<section id="admin" class="screen"><div class="title">لوحة الإدارة</div>
+<p class="sub">نظرة شاملة على أداء التطبيق اليوم</p><div id="adminBox"></div></section>
 </div>
-</div>
+
+<nav>
+<button class="on" onclick="go('home',0)">🏠<br>الرئيسية</button>
+<button onclick="go('request',1)">📋<br>اطلب</button>
+<button onclick="go('tech',2);showTech()">🔔<br>طلبات الفني</button>
+<button onclick="go('wallet',3);showWallet()">👛<br>محفظتي</button>
+<button onclick="go('admin',4);showAdmin()">📊<br>الإدارة</button>
+</nav>
+
 <script>
-const jobs=['سباك','كهربائي','نجار','نقاش','حداد','فني تكييف','مبلط','محارة','ألوميتال','صيانة أجهزة'];
-let current='الكل', favOnly=false;
-let data=JSON.parse(localStorage.getItem('workers')||'[]');
-let favs=JSON.parse(localStorage.getItem('favs')||'[]');
-job.innerHTML=jobs.map(j=>`<option>${j}</option>`).join('');
-cats.innerHTML=['الكل',...jobs,'❤️ المفضلة'].map(j=>`<button onclick="pick('${j}')">${j}</button>`).join('');
-function pick(j){favOnly=(j=='❤️ المفضلة');current=favOnly?'الكل':j;show()}
-function save(){localStorage.setItem('workers',JSON.stringify(data));localStorage.setItem('favs',JSON.stringify(favs))}
-function add(){
- let n=name.value.trim(),a=area.value.trim(),p=phone.value.trim();
- if(!n||!a||!p)return alert('اكتب الاسم والمنطقة ورقم الموبايل');
- if(!/^01[0-9]{9}$/.test(p))return alert('رقم الموبايل غلط، اكتبه 11 رقم يبدأ بـ 01');
- data.unshift({id:Date.now(),name:n,job:job.value,area:a,phone:p,price:price.value.trim(),desc:desc.value.trim()});
- save();name.value=area.value=phone.value=price.value=desc.value='';
- current='الكل';favOnly=false;show();alert('تم نشر إعلانك ✅');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function del(id){if(confirm('تحذف الإعلان ده؟')){data=data.filter(w=>w.id!=id);save();show()}}
-function fav(id){favs=favs.includes(id)?favs.filter(f=>f!=id):[...favs,id];save();show()}
-function show(){
- document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b.textContent==(favOnly?'❤️ المفضلة':current)));
- let q=search.value.trim();
- let out=data.filter(w=>(current=='الكل'||w.job==current)&&(!favOnly||favs.includes(w.id))&&(w.name+w.job+w.area).includes(q));
- list.innerHTML=out.length?out.map(w=>`
- <div class="card">
- <button class="favBtn" onclick="fav(${w.id})">${favs.includes(w.id)?'❤️':'🤍'}</button>
- <div class="av">${w.name[0]}</div><h3>${w.name}</h3>
- <div class="job">${w.job}</div><div class="muted">📍 ${w.area}</div>
- ${w.price?`<div>💰 ${w.price}</div>`:''}
- ${w.desc?`<p class="muted">${w.desc}</p>`:''}
- <div class="row"><a class="call" href="tel:${w.phone}">📞 اتصال</a>
- <a class="wa" href="https://wa.me/2${w.phone}" target="_blank">واتساب</a></div>
- <div class="row"><button class="del" onclick="del(${w.id})">🗑 حذف إعلاني</button></div>
- </div>`).join('')
- :'<div class="empty">لسه مفيش صنايعية مضافين<br>كن أول واحد وضيف نفسك من تحت 👇</div>';
-}
-show();
-</script>
-</body>
-</html>
+const jobs=[['سباكة','🚰'],['كهرباء','💡'],['نجارة','🪚'],['نقاشة','🎨'],['تكييف','❄️'],['حدادة','🔩'],['سيراميك','🧱'],['أجهزة منزلية','🔌']];
+let workers=JSON.parse(localStorage.getItem('w')||'[]'),
+req=JSON.parse(localStorage.getItem('r')||'null'),
+quote=JSON.parse(localStorage.getItem('q')||'null'),
+tx=JSON.parse(localStorage.getItem('tx')||'[]'),rate=5;
+cats.innerHTML=jobs.map(j=>`<div class="cat" onclick="pick('${j[0]}')"><span>${j[1]}</span>${j[0]}</div>`).join('');
+wJob.innerHTML=rJob.innerHTML=jobs.map(j=>`<option>${j[0]}</option>`).join('');
+stars.innerHTML=[1,2,3,4,5].map(i=>`<span onclick="rate=${i};paint()">★</span>`).join('');
+function paint(){[...stars.children].forEach((s,i)=>s.className=i<rate?'on':'')}paint();
+function save(){localStorage.setItem('w',JSON.stringify(workers));localStorage.setItem('r',JSON.stringify(req));
+localStorage.setItem('q',JSON.stringify(quote));localStorage.setItem('tx',JSON.stringify(tx))}
+function go(id,n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+document.getElementById(id).classList.add('on');
+document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==n));window.scrollTo(0,0)}
+function pick(j){rJob.value=j;go('request',1)}
+function getLoc(){navigator.geolocation?.getCurrentPosition(p=>{
+loc.textContent=p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4);
+rArea.value=loc.textContent;alert('تم تحديد موقعك 📍')},()=>alert('فعّل الموقع من المتصفح'))}
+function preview(i){if(i.files[0])prev.src=URL.createObjectURL(i.files[0])}
+function addWorker(){if(!wName.value||!/^01[0-9]{9}$/.test(wPhone.value))return alert('اكتب الاسم ورقمًا صحيحًا');
+workers.unshift({name:wName.value,job:wJob.value,area:wArea.value,exp:wExp.value,phone:wPhone.value,ok:false});
+save();showWorkers();alert('تم إرسال طلب انضمامك، بانتظار موافقة الإدارة ✅')}
+function showWorkers(){let q=(search.value||'');
+workersEl=document.getElementById('workers');
+let list=workers.filter(w=>w.ok&&(w.name+w.job+w.area).includes(q));
+workersEl.innerHTML=list.length?list.map(w=>`<div class="card"><span class="badge">${w.job}</span>
+<h3>${w.name} ✔️</h3><div class="muted">📍 ${w.area} • خبرة ${w.exp||0} سنين</div>
+<div class="row"><a href="tel:${w.phone}"><button class="btn">📞 اتصال</button></a>
+<a href="https://wa.me/2${w.phone}"><button class="btn2">واتساب</button></a></div></div>`).join('')
+:'<div class="card muted center">لا يوجد فنيون معتمدون بعد</div>'}
+function sendRequest(){if(!cName.value||!rDesc.value||!/^01[0-9]{9}$/.test(rPhone.value))
+return alert('اكتب الاسم ووصف العطل ورقمًا صحيحًا');
+req={id:Math.floor(1000+Math.random()*9000),name:cName.value,job:rJob.value,desc:rDesc.value,
+area:rArea.value,phone:rPhone.value,date:rDate.value,time:rTime.value,status:'جديد',
+timeNow:new Date().toLocaleTimeString('ar-EG')};quote=null;save();
+waitSteps.innerHTML=['تم إرسال الطلب','جارٍ البحث عن أقرب فني','في انتظار قبول الفني']
+.map((s,i)=>`<div class="step ${i<2?'done':''}"><div class="dot">${i<2?'✔':i+1}</div>${s}</div>`).join('')
++`<div class="line"><span>رقم الطلب</span><b class="gold">#${req.id}</b></div>`;
+go('wait',1)}
+function cancelReq(){if(confirm('إلغاء الطلب؟')){req=null;save();go('home',0)}}
+let sec=120,int=null;
+function startTimer(){clearInterval(int);sec=120;
+int=setInterval(()=>{sec--;timer.textContent='0'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+bar.style.width=sec/120*100+'%';if(sec<=0)clearInterval(int)},1000)}
+function showTech(){if(req&&req.status=='جديد')startTimer();
+techBox.innerHTML=!req?'<div class="card muted center">لا توجد طلبات جديدة</div>':`
+<div class="card"><h2>🛠️ ${req.job}</h2><div class="gold">طلب #${req.id} • الآن</div>
+<h3>📄 وصف العطل</h3><p>${req.desc}</p>
+<div class="line"><span>📍 العنوان</span><b>${req.area}</b></div>
+<div class="line"><span>👛 رسوم المعاينة</span><b class="gold">100 جنيه<br><small>تُدفع عند الوصول</small></b></div>
+<div class="line"><span>🕐 وقت الطلب</span><b>${req.timeNow}</b></div>
+<p class="muted">العميل: ${req.name} • ${req.phone}</p>
+${req.status=='جديد'?`<div class="row"><button class="btn" onclick="accept()">✔ قبول الطلب</button>
+<button class="btn2" onclick="reject()">✖ رفض</button></div>
+<p class="muted center">سيتم إرسال العنوان والتفاصيل عند القبول</p>`:''}
+${req.status=='مقبول'?`<button class="btn2" onclick="showTrack()">عرض التتبع</button>
+<h3>تفاصيل العمل والسعر</h3><input id="q1" placeholder="بند 1"><input id="p1" type="number" placeholder="سعره">
+<input id="q2" placeholder="بند 2"><input id="p2" type="number" placeholder="سعره">
+<button class="btn" onclick="sendQuote()">إرسال السعر للعميل</button>`:''}
+${req.status=='بدأ العمل'?'<button class="btn" onclick="finish()">إنهاء العمل ✔</button>':''}
+</div>`}
+function accept(){req.status='مقبول';save();clearInterval(int);showTech();showTrack()}
+function reject(){if(confirm('رفض الطلب؟')){req=null;save();showTech()}}
+function showTrack(){go('track',1);
+let steps=['تم قبول الطلب','الفني في الطريق إليك','وصل الفني','جارٍ المعاينة','جارٍ التنفيذ','اكتمل العمل'];
+let cur=req.status=='بدأ العمل'?4:1;
+trackBox.innerHTML=`<div class="map"><div class="route"></div>
+<span class="pin" style="top:25px;right:35px">📍</span>
+<span class="pin" style="bottom:25px;left:35px">🛠️</span></div>
+<div class="card"><h3>طلب #${req.id} • ${req.job}</h3>
+${steps.map((s,i)=>`<div class="step ${i<=cur?'done':''}"><div class="dot">${i<=cur?'✔':i+1}</div>${s}</div>`).join('')}
+<div class="line"><span>💰 رسوم المعاينة</span><b class="gold">100 جنيهاً</b></div>
+<div class="row"><a href="tel:${req.phone}"><button class="btn">📞 اتصال</button></a>
+<a href="https://wa.me/2${req.phone}"><button class="btn2">💬 محادثة</button></a></div></div>`}
+function sendQuote(){let a=+p1.value||0,b=+p2.value||0;
+if(!q1.value||!a)return alert('اكتب بندًا وسعره');
+quote={items:[[q1.value,a],[q2.value,b]].filter(x=>x[0]&&x[1]),total:a+b};save();go('approve',1);showApprove()}
+function showApprove(){approveBox.innerHTML=!quote?'<div class="card muted center">لم يرسل الفني السعر بعد</div>':`
+<div class="card"><h3>🛡️ تمت المعاينة</h3><div class="muted">تم فحص العطل</div></div>
+<div class="card"><h3>🛠️ تفاصيل العمل</h3>
+${quote.items.map(i=>`<div class="line"><span>${i[0]}</span><b class="gold">${i[1]} جنيهاً</b></div>`).join('')}
+<div class="line"><span>قطع غيار أصلية</span><span class="gold">✔ مشمولة</span></div></div>
+<div class="card"><div class="muted">السعر النهائي</div><div class="price">${quote.total} جنيهاً</div>
+<div>💰 شاملاً رسوم المعاينة 100 جنيهاً ✔</div></div>
+<p class="center">✅ 🔒 السعر ثابت ولن يتغيّر بعد الموافقة</p>
+<button class="btn" onclick="req.status='بدأ العمل';save();showTrack()">✔ موافق، ابدأ العمل</button>
+<button class="btn2" onclick="alert('تم رفض السعر')">✖ غير موافق</button>
+<p class="muted center">🔔 سيتم إشعارك فور بدء التنفيذ</p>`}
+function finish(){req.status='مكتمل';let c=Math.round(quote.total*.15);
+tx.unshift({t:'طلب مكتمل #'+req.id,v:quote.total-c},{t:'عمولة المنصة 15%',v:-c});save();
+doneBox.innerHTML=`<div class="card"><div class="line"><span>🛡️ ضمان على الشغل</span><b>${req.job}</b></div>
+<div class="line"><span>💵 طريقة الدفع: نقدًا</span><b class="gold">الإجمالي ${quote.total} جنيهاً</b></div></div>`;go('done',1)}
+function sendRate(){alert('شكرًا لتقييمك '+rate+' نجوم ⭐');go('home',0)}
+function showWallet(){let bal=tx.reduce((s,x)=>s+x.v,0),
+earn=tx.filter(x=>x.v>0).reduce((s,x)=>s+x.v,0),
+comm=-tx.filter(x=>x.t.includes('عمولة')).reduce((s,x)=>s+x.v,0),
+wd=-tx.filter(x=>x.t.includes('سحب')).reduce((s,x)=>s+x.v,0);
+walletBox.innerHTML=`<div class="wallet"><div>👛 الرصيد المتاح</div>
+<div style="font-size:44px;font-weight:900">${bal} جنيهاً</div><span class="badge">قابل للسحب 👁</span>
+<div class="line"><span>إجمالي الأرباح<br><b>${earn} جنيه</b></span>
+<span>عمولات مدفوعة<br><b>${comm} جنيه</b></span></div></div>
+<div class="row"><div class="card center">⬇️ إجمالي عمليات السحب<br><b class="gold">${wd} جنيه</b></div>
+<div class="card center">🕐 آخر سحب<br><b class="gold">${wd?'تم':'لا يوجد'}</b></div></div>
+<h3>سجل العمليات</h3>
+${tx.length?tx.map(x=>`<div class="card line"><span>${x.t}</span><b class="${x.v>0?'green':'red'}">${x.v>0?'+':''}${x.v} جنيه</b></div>`).join('')
+:'<div class="card muted center">لا توجد عمليات بعد</div>'}
+<button class="btn" onclick="withdraw()">👛 طلب سحب<br><small>إلى محفظة إلكترونية أو حساب بنكي</small></button>
+<div class="row"><button class="btn2" onclick="alert('محفظة إلكترونية ✔')">📱 محفظة إلكترونية<br><small>فودافون كاش - إنستاباي</small></button>
+<button class="btn2" onclick="alert('أضف حسابًا بنكيًا')">🏦 حساب بنكي<br><small>إضافة حساب جديد</small></button></div>
+<p class="muted center">🛡️ يتم تحويل المبلغ خلال 24 ساعة عمل</p>`}
+function withdraw(){let bal=tx.reduce((s,x)=>s+x.v,0);
+if(bal<=0)return alert('لا يوجد رصيد');
+let a=prompt('مبلغ السحب؟ رصيدك '+bal);if(!a||+a>bal)return alert('مبلغ غير صحيح');
+tx.unshift({t:'سحب إلى محفظة إلكترونية',v:-+a});save();showWallet();alert('تم طلب السحب ✅')}
+function showAdmin(){let comm=-tx.filter(x=>x.t.includes('عمولة')).reduce((s,x)=>s+x.v,0);
+adminBox.innerHTML=`<div class="stats">
+<div class="stat"><b>${req?1:0}</b>طلبات اليوم</div>
+<div class="stat"><b>${comm}</b>عمولات الشهر بالجنيه</div>
+<div class="stat"><b>${workers.filter(w=>w.ok).length}</b>فنيون نشطون</div>
+<div class="stat"><b>0</b>شكاوى مفتوحة</div></div>
+<h3>👤+ طلبات انضمام بانتظار الموافقة</h3>
+${workers.filter(w=>!w.ok).length?workers.map((w,i)=>w.ok?'':`<div class="card">
+<b>${w.name}</b><div class="muted">${w.job} • خبرة ${w.exp||0} سنين<br>📍 ${w.area}</div>
+<div class="row"><button class="btn" onclick="workers[${i}].ok=true;save();showAdmin();showWorkers()">موافقة</button>
+<button class="btn2" onclick="workers.splice(${i},1);save();showAdmin()">رفض</button></div></div>`).join('')
+:'<div class="card muted center">لا توجد طلبات انضمام</div>'}
+<h3>👛 طلبات السحب</h3>
+${tx.filter(x=>x.t.includes('سحب')).length?tx.filter(x=>x.t.includes('سحب')).map(x=>`<div class="card line"><span>${x.t}</span><b>${-x.v} جنيه</b></div>`).join('')
+:'<div class="card muted center">لا توجد طلبات سحب</div>'}
+<h3>📋 أحدث الطلبات</h3>
+${req?`<div class="card line"><span>🛠️ ${req.job}<br><small class="muted">#${req.id} • ${req.area}</small></span>
+<span class="badge">${req.status}</span></div>`:'<div class="card muted center">لا توجد طلبات</div>'}`}
+showWorkers();
+</script></body></html>

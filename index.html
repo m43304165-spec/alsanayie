@@ -1,14 +1,109 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الصنايعي | ALSANAYIE</title>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصنيعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-*{box-sizing:border-box;font-family:Tahoma,Arial;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#080b12;color:#fff;padding:0 14px 90px;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 80% 0,#f5c54233,transparent 35%),radial-gradient(circle at 10% 90%,#ff8a0026,transparent 35%)}
-#splash{position:fixed;inset:0;background:#080b12;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .6s 1.6s forwards}
-#splash .logo{font-size:76px;animation:pop .8s}
-#splash h1{font-size:44px;margin:0}
-@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:scale(1
+*{box-sizing:border-box;font-family:Cairo,Arial}
+body{margin:0;color:#f7ecd2;min-height:100vh;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),repeating-linear-gradient(45deg,#e8b33d08 0 2px,transparent 2px 26px),#080706}
+.wrap{max-width:520px;margin:auto;padding:14px 16px 40px;border-left:1px solid #8a6a2544;border-right:1px solid #8a6a2544;min-height:100vh}
+.logo{text-align:center;font-size:42px;font-weight:900;background:linear-gradient(180deg,#fff3c4,#e8b33d 55%,#9a6d10);-webkit-background-clip:text;color:transparent}
+.head{display:flex;align-items:center;justify-content:space-between}
+.back{width:46px;height:46px;border-radius:50%;border:1.5px solid #e8b33d;background:#14110c;color:#e8b33d;font-size:22px}
+.head h1{font-size:28px;margin:6px 0;color:#fff}.sp{width:46px}
+.divider{text-align:center;color:#e8b33d;margin:2px 0 14px}
+.divider:before,.divider:after{content:"";display:inline-block;vertical-align:middle;width:34%;height:1px;background:linear-gradient(90deg,transparent,#e8b33d);margin:0 10px}
+.card{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 24px #000}
+.gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}.green{color:#3ddc84}.red{color:#ff6b6b}
+input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:14px;font-size:16px}
+.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d 50%,#b57f0e);color:#1c1202;font-size:19px;font-weight:900;margin:8px 0;cursor:pointer}
+.btn2{width:100%;padding:14px;border-radius:16px;background:linear-gradient(180deg,#241c11,#100e0a);color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
+.btnRed{width:100%;padding:15px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1.5px solid #a33;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
+.role{padding:24px;text-align:center;cursor:pointer}
+.ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);box-shadow:0 0 36px #e8b33d77}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;color:#fff;cursor:pointer;font-size:14px}
+.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;background:linear-gradient(165deg,#3a2c10,#171208);border:1px solid #e8b33d}
+.screen{display:none}.screen.on{display:block}
+.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:11px 0}
+.ibox{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;background:#171208;border:1px solid #e8b33d;color:#e8b33d;flex:none}
+.srow{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #4a3a17}
+.offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#5a430c,#171208);border:1px solid #e8b33d}
+.avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);flex:none}
+.circleTimer{width:230px;height:230px;margin:18px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#171208 62%,transparent 63%),conic-gradient(#e8b33d var(--p,100%),#33270f 0)}
+.circleTimer b{font-size:52px;color:#fff;direction:ltr}
+.step{display:flex;gap:12px;align-items:center;padding:10px 0}
+.dot{width:38px;height:38px;border-radius:50%;border:2px solid #8a6a25;display:flex;align-items:center;justify-content:center;flex:none}
+.done .dot{background:#e8b33d;color:#000;font-weight:900;border:none}
+.timer{text-align:center;font-size:48px;font-weight:900;color:#e8b33d;direction:ltr}
+.bar{height:7px;background:#33270f;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#e8b33d}
+.price{font-size:44px;font-weight:900;color:#e8b33d}
+.stars{font-size:48px;text-align:center;letter-spacing:6px;color:#5a4718;cursor:pointer}
+.stars .on{color:#ffc93d}
+.wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d 55%,#a9760c);color:#241a05;border-radius:24px;padding:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:16px;text-align:center}
+.stat b{font-size:30px;color:#e8b33d;display:block}
+.badge{background:#e8b33d;color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
+img.prev{width:100%;border-radius:14px}
+#toast{position:fixed;top:16px;right:50%;transform:translateX(50%) translateY(-90px);background:#171208;border:1px solid #e8b33d;color:#fff;padding:12px 20px;border-radius:30px;z-index:99;transition:.3s}
+#toast.show{transform:translateX(50%)}
+</style></head><body>
+<div id="toast"></div><div class="wrap">
+<div class="logo">الصنيعي</div>
+
+<section id="role" class="screen on">
+<div class="head"><span class="sp"></span><h1>اختر نوع الحساب</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div class="card role" onclick="go('clientAuth')"><div class="ic"><i class="fa-solid fa-user"></i></div><h2>أنا عميل</h2><div class="muted">أحتاج إلى فني لإصلاح عطل</div></div>
+<div class="card role" onclick="go('techAuth')"><div class="ic"><i class="fa-solid fa-screwdriver-wrench"></i></div><h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div>
+</section>
+
+<section id="clientAuth" class="screen">
+<div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب العميل</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<button class="btn" onclick="go('clientReg')">حساب جديد ‹</button>
+<div class="card"><h3>عندي حساب، تسجيل دخول</h3>
+<input id="uLoginPhone" type="tel" placeholder="رقم الهاتف"><input id="uLoginPass" type="password" placeholder="كلمة السر">
+<button class="btn2" onclick="login()">دخول</button></div></section>
+
+<section id="techAuth" class="screen">
+<div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب الصنيعي</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<button class="btn" onclick="go('techReg')">طلب انضمام جديد ‹</button>
+<div class="card"><h3>عندي حساب، تسجيل دخول</h3>
+<input id="wLoginPhone" type="tel" placeholder="رقم الهاتف"><input id="wLoginPass" type="password" placeholder="كلمة السر">
+<button class="btn2" onclick="loginTech()">دخول</button></div></section>
+
+<section id="clientReg" class="screen">
+<div class="head"><button class="back" onclick="go('clientAuth')">›</button><h1>بيانات العميل</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div class="card"><input id="uName" placeholder="الاسم بالكامل">
+<input id="uPhone" type="tel" placeholder="رقم الهاتف 01xxxxxxxxx">
+<input id="uArea" placeholder="المحافظة والمنطقة">
+<input id="uPass" type="password" placeholder="كلمة السر 6 أو أكتر">
+<button class="btn" onclick="regClient()">إنشاء الحساب ‹</button></div></section>
+
+<section id="techReg" class="screen">
+<div class="head"><button class="back" onclick="go('techAuth')">›</button><h1>طلب انضمام صنيعي</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div class="card"><input id="wName" placeholder="الاسم بالكامل">
+<input id="wPhone" type="tel" placeholder="رقم الهاتف 01xxxxxxxxx">
+<select id="wJob"></select><input id="wArea" placeholder="مناطق العمل">
+<input id="wExp" type="number" min="0" max="60" placeholder="سنوات الخبرة">
+<label>صورة بطاقة الهوية للتوثيق</label><input type="file" accept="image/*" onchange="prevId.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prevId">
+<input id="wPass" type="password" placeholder="كلمة السر 6 أو أكتر">
+<button class="btn" onclick="regTech()">إرسال طلب الانضمام ‹</button>
+<p class="muted center">لن يظهر حسابك للعملاء إلا بعد موافقة الإدارة</p></div></section>
+
+<section id="home" class="screen">
+<div class="head"><span class="sp"></span><h1>الرئيسية</h1><span class="sp"></span></div><div class="divider">🔧</div>
+<div class="srow"><span class="ibox"><i class="fa-solid fa-location-dot"></i></span>
+<div>موقعك الحالي<br><b id="locTxt">لم يتم التحديد</b></div>
+<button class="btn2" style="width:auto;margin-right:auto" onclick="getLoc()">تحديد</button></div>
+<input placeholder="ابحث عن خدمة..." oninput="searchJobs(this.value)">
+<div class="offer"><span class="badge">عرض اليوم</span><h2>خصم 20% على أول طلب</h2>
+<div class="muted">فنيون موثّقون • سعر ثابت بعد المعاينة • ضمان على العمل</div></div>
+<h3>اختر الخدمة</h3><div class="cats" id="cats"></div>
+<button class="btn2" onclick="checkOrder()">متابعة طلبي الحالي</button>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+
+<section id="list" class="screen">
+<div

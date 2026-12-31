@@ -1,175 +1,122 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الصنيعي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="description" content="الصنيعي — خدمات الصيانة المنزلية في مكان واحد">
+<title>الصنيعي | خدماتك في مكان واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Cairo,Arial}
-body{margin:0;color:#f7ecd2;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),repeating-linear-gradient(45deg,#e8b33d08 0 2px,transparent 2px 26px),#080706}
-.wrap{max-width:520px;margin:auto;padding:14px 16px 40px;border-left:1px solid #8a6a2544;border-right:1px solid #8a6a2544;min-height:100vh}
-.logo{text-align:center;font-size:42px;font-weight:900;background:linear-gradient(180deg,#fff3c4,#e8b33d 55%,#9a6d10);-webkit-background-clip:text;color:transparent}
-.head{display:flex;align-items:center;justify-content:space-between}
-.back{width:46px;height:46px;border-radius:50%;border:1.5px solid #e8b33d;background:#14110c;color:#e8b33d;font-size:22px}
-.head h1{font-size:27px;margin:6px 0;color:#fff}.sp{width:46px}
-.divider{text-align:center;color:#e8b33d;margin:2px 0 14px}
-.divider:before,.divider:after{content:"";display:inline-block;vertical-align:middle;width:34%;height:1px;background:linear-gradient(90deg,transparent,#e8b33d);margin:0 10px}
-.card{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 24px #000}
-.gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}.green{color:#3ddc84}.red{color:#ff6b6b}
-input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:14px;font-size:16px}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d 50%,#b57f0e);color:#1c1202;font-size:18px;font-weight:900;margin:8px 0;cursor:pointer}
-.btn2{width:100%;padding:14px;border-radius:16px;background:#14110c;color:#fff;border:1px solid #b08a34;font-size:16px;font-weight:800;margin:6px 0;cursor:pointer}
-.btnRed{width:100%;padding:15px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1.5px solid #a33;font-size:16px;font-weight:800;margin:6px 0;cursor:pointer}
-.role{padding:24px;text-align:center;cursor:pointer}
-.ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);box-shadow:0 0 36px #e8b33d77}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;color:#fff;cursor:pointer;font-size:14px}
-.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;background:#171208;border:1px solid #e8b33d}
-.screen{display:none}.screen.on{display:block}
-.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:11px 0}
-.ibox{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;background:#171208;border:1px solid #e8b33d;color:#e8b33d;flex:none}
-.srow{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #4a3a17}
-.offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#5a430c,#171208);border:1px solid #e8b33d}
-.avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);flex:none}
-.circleTimer{width:230px;height:230px;margin:18px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#171208 62%,transparent 63%),conic-gradient(#e8b33d var(--p,100%),#33270f 0)}
-.circleTimer b{font-size:52px;color:#fff;direction:ltr}
-.step{display:flex;gap:12px;align-items:center;padding:10px 0}
-.dot{width:38px;height:38px;border-radius:50%;border:2px solid #8a6a25;display:flex;align-items:center;justify-content:center;flex:none}
-.done .dot{background:#e8b33d;color:#000;font-weight:900;border:none}
-.timer{text-align:center;font-size:48px;font-weight:900;color:#e8b33d;direction:ltr}
-.bar{height:7px;background:#33270f;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#e8b33d}
-.price{font-size:44px;font-weight:900;color:#e8b33d}
-.stars{font-size:48px;text-align:center;letter-spacing:6px;color:#5a4718;cursor:pointer}
-.stars .on{color:#ffc93d}
-.wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d 55%,#a9760c);color:#241a05;border-radius:24px;padding:22px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:16px;text-align:center}
-.stat b{font-size:28px;color:#e8b33d;display:block}
-.badge{background:#e8b33d;color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
-img.prev{width:100%;border-radius:14px}
-.msg{padding:10px 14px;border-radius:16px;margin:6px 0;max-width:85%}
-.msg.me{background:#e8b33d;color:#1c1202;margin-right:auto}
-.msg.him{background:#241c11}
-#toast{position:fixed;top:16px;right:50%;transform:translateX(50%) translateY(-90px);background:#171208;border:1px solid #e8b33d;color:#fff;padding:12px 20px;border-radius:30px;z-index:99;transition:.3s}
-#toast.show{transform:translateX(50%)}
-</style></head><body>
-<div id="toast"></div><div class="wrap">
-<div class="logo">الصنيعي</div>
+:root{--bg:#080808;--panel:#12110e;--panel2:#19160f;--gold:#e8b33d;--gold2:#ffd978;--muted:#b8aa88;--line:#493919;--white:#fff9e9;--red:#e56b62;--green:#79c99b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Cairo,Arial,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 50% -10%,#78541435,transparent 55%)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{width:min(100%,620px);margin:auto;padding:16px 16px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:var(--gold);font-size:26px;background:linear-gradient(145deg,#2b210d,#0c0b09);box-shadow:0 0 24px #e8b33d18}.brand-name{font-weight:900;font-size:25px;color:var(--gold2);line-height:1}.brand-sub{font-size:10px;color:var(--muted);margin-top:4px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.3px}.hero{padding:20px;border:1px solid #77591e;border-radius:24px;background:linear-gradient(135deg,#211a0d,#11100d 62%,#171108);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #e8b33d35;border-radius:50%;left:-65px;top:-70px;box-shadow:0 0 0 18px #e8b33d08,0 0 0 38px #e8b33d05}.hero h1{font-size:27px;line-height:1.5;margin:6px 0 4px;max-width:390px}.hero p{color:var(--muted);font-size:13px;margin:0 0 16px}.search{display:flex;gap:8px;position:relative;z-index:1}.search input{flex:1;min-width:0}
+h2{font-size:19px;margin:24px 0 12px}.muted{color:var(--muted);font-size:12px}.panel{background:linear-gradient(145deg,#19160f,#100f0c);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.field{display:block;width:100%;border:1px solid #5c4822;border-radius:12px;background:#090908;color:white;padding:12px 13px;margin:7px 0;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8b33d16}.field::placeholder{color:#8e8265}textarea.field{min-height:90px;resize:vertical}.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(120deg,var(--gold2),#d99b20);color:#1c1404;font-weight:900}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.block{width:100%;margin-top:8px}.btn.ghost{background:#17140e;color:var(--gold2);border:1px solid #795c25}.btn.small{padding:8px 12px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service{background:linear-gradient(145deg,#1a170f,#100f0c);border:1px solid #5b451c;border-radius:16px;padding:15px 10px;text-align:right;color:var(--white);min-height:104px}.service .ico{font-size:24px}.service b{display:block;color:var(--gold2);font-size:14px;margin-top:7px}.service small{color:var(--muted);font-size:11px}.service:active,.tech:active{transform:scale(.99)}.section-head{display:flex;align-items:end;justify-content:space-between}.tech{border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0;background:#15130e}.tech-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.avatar{width:42px;height:42px;border-radius:14px;background:#34260d;color:var(--gold2);display:grid;place-items:center;font-size:20px}.tech-name{font-weight:900}.tag{display:inline-block;border-radius:30px;padding:4px 9px;background:#33270e;color:var(--gold2);font-size:11px}.status{display:inline-block;border-radius:30px;padding:4px 9px;background:#242016;color:#f4dca5;font-size:11px}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.hidden{display:none!important}.notice{padding:12px;border:1px solid #77591e;background:#241b0c;border-radius:13px;color:#f2d99b;font-size:13px;margin:10px 0}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:#14120d;color:var(--muted);padding:8px 13px;border-radius:30px;font-size:12px}.tab.active{background:#3b2b0e;color:var(--gold2);border-color:var(--gold)}.item{padding:12px 0;border-bottom:1px solid #332a18}.item:last-child{border:0}.item p{font-size:13px;color:var(--muted);margin:5px 0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0c0b09ee;backdrop-filter:blur(12px);border-top:1px solid #493919;padding:9px max(14px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.bottom-inner{width:min(100%,590px);display:flex;justify-content:space-around}.navbtn{background:none;border:0;color:#a99a76;font-size:11px;padding:4px 12px}.navbtn span{display:block;font-size:19px}.navbtn.active{color:var(--gold2)}#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-130px);transition:.25s;z-index:20;background:#211a0e;border:1px solid var(--gold);border-radius:13px;padding:12px 18px;max-width:90%;box-shadow:0 8px 30px #0009}#toast.show{transform:translate(-50%,0)}.auth-wrap{max-width:480px;margin:5vh auto}.auth-tabs{display:flex;gap:8px}.auth-tabs button{flex:1}.price{font-size:19px;font-weight:900;color:var(--gold2)}.empty{text-align:center;color:var(--muted);padding:24px 8px}.footer-note{text-align:center;color:#766b52;font-size:10px;padding:20px 0}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+<div class="shell">
+<header><div class="brand"><div class="brand-mark">⌂</div><div><div class="brand-name">الصنيعي</div><div class="brand-sub">كل خدمات الصيانة في مكان واحد</div></div></div><button id="logoutBtn" class="btn ghost small hidden" onclick="logout()">خروج</button></header>
 
-<section id="role" class="screen on">
-<div class="head"><span class="sp"></span><h1>اختر نوع الحساب</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div class="card role" onclick="go('clientAuth')"><div class="ic"><i class="fa-solid fa-user"></i></div><h2>أنا عميل</h2><div class="muted">أحتاج إلى فني لإصلاح عطل</div></div>
-<div class="card role" onclick="go('techAuth')"><div class="ic"><i class="fa-solid fa-screwdriver-wrench"></i></div><h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div>
+<section id="authView" class="auth-wrap">
+ <div class="hero"><div class="eyebrow">أهلاً بيك في الصنيعي</div><h1>خدمات بيتك…<br>بقت أسهل وأضمن</h1><p>اختار الخدمة، شوف الصنايعية، وتابع طلبك خطوة بخطوة.</p></div>
+ <div class="panel">
+  <div class="auth-tabs"><button class="btn" id="loginTab" onclick="authMode('login')">تسجيل الدخول</button><button class="btn ghost" id="registerTab" onclick="authMode('register')">حساب جديد</button></div>
+  <div id="loginFields"><h2>نورت الصنيعي 👋</h2><input id="loginPhone" class="field" type="tel" placeholder="رقم الموبايل"><input id="loginPass" class="field" type="password" placeholder="كلمة المرور"><button class="btn block" onclick="login()">دخول</button></div>
+  <div id="registerFields" class="hidden"><h2>إنشاء حساب</h2><input id="regName" class="field" placeholder="الاسم بالكامل"><input id="regPhone" class="field" type="tel" placeholder="رقم الموبايل"><input id="regArea" class="field" placeholder="المحافظة والمنطقة"><select id="regRole" class="field" onchange="toggleWorkerFields()"><option value="client">حساب عميل</option><option value="technician">عايز أنضم كصنايعي</option></select><div id="workerFields" class="hidden"><select id="regJob" class="field"><option>سباكة</option><option>كهرباء</option><option>نجارة</option><option>نقاشة ودهانات</option><option>تكييف وتبريد</option><option>أجهزة منزلية</option><option>ألوميتال</option><option>نقل وعفش</option><option>تنظيف</option><option>أخرى</option></select></div><input id="regPass" class="field" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)"><button class="btn block" onclick="register()">إنشاء الحساب</button><p class="muted">طلبات انضمام الصنايعية بتحتاج مراجعة وموافقة الإدارة.</p></div>
+ </div>
+ <p class="footer-note">باستخدامك التطبيق، أنت توافق على شروط الاستخدام وسياسة الخصوصية.</p>
 </section>
 
-<section id="clientAuth" class="screen">
-<div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب العميل</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<button class="btn" onclick="go('clientReg')">حساب جديد ‹</button>
-<div class="card"><h3>عندي حساب، تسجيل دخول</h3>
-<input id="uLoginPhone" type="tel" placeholder="رقم الهاتف"><input id="uLoginPass" type="password" placeholder="كلمة السر">
-<button class="btn2" onclick="login('u')">دخول</button></div></section>
+<section id="appView" class="hidden">
+ <div class="hero"><div class="eyebrow" id="greeting">أهلاً بيك</div><h1>تحتاج صنيعي؟<br>إحنا نساعدك.</h1><p>خدمات منزلية متنوعة وصنايعية بعد مراجعة الإدارة.</p><div class="search"><input id="serviceSearch" class="field" placeholder="دور على خدمة..." oninput="filterServices()"></div></div>
+ <div id="clientArea" class="hidden">
+  <div class="section-head"><h2>اختار الخدمة</h2><span class="muted">ابدأ من هنا</span></div><div id="servicesGrid" class="grid"></div>
+  <div id="techResults" class="hidden"><div class="section-head"><h2 id="techTitle">الصنايعية</h2><button class="btn ghost small" onclick="backServices()">رجوع للخدمات</button></div><div id="techList"></div></div>
+  <div id="orderPanel" class="panel hidden"><h2>تفاصيل طلب الخدمة</h2><div id="selectedTechInfo" class="notice"></div><textarea id="problem" class="field" placeholder="اشرح العطل بالتفصيل، ولو عندك تفاصيل مهمة اكتبها هنا"></textarea><input id="address" class="field" placeholder="العنوان بالتفصيل"><div class="row"><input id="visitDate" class="field" type="date"><input id="visitTime" class="field" type="time"></div><select id="payment" class="field"><option value="cash">الدفع نقداً للصنايعي</option><option value="other">طريقة دفع يتم الاتفاق عليها</option></select><button class="btn block" onclick="createOrder()">إرسال الطلب</button></div>
+  <div class="panel"><div class="section-head"><h2 style="margin:0">طلباتي</h2><button class="btn ghost small" onclick="loadMyOrders()">تحديث</button></div><div id="myOrders"><div class="empty">طلباتك هتظهر هنا.</div></div></div>
+ </div>
+ <div id="workerArea" class="hidden"><div class="panel"><h2>حالة حسابك</h2><div id="workerStatus"></div></div><div class="panel"><div class="section-head"><h2 style="margin:0">طلبات الشغل</h2><button class="btn ghost small" onclick="loadIncoming()">تحديث</button></div><div id="incoming"></div></div></div>
+ <div id="ownerArea" class="hidden"><div class="notice">لوحة المالك — الوصول هنا مرتبط بمعرّف حساب المالك UID وقواعد Firestore، وليس برقم الهاتف فقط.</div><div class="panel"><h2>ملخص الإدارة</h2><div id="adminStats" class="grid"></div></div><div class="panel"><h2>طلبات انضمام الصنايعية</h2><div id="pendingTechs"></div></div><div class="panel"><h2>كل الطلبات</h2><div id="allOrders"></div></div></div>
+</section>
+</div>
+<div id="bottomNav" class="bottom hidden"><div class="bottom-inner"><button class="navbtn active" onclick="navTo('home',this)"><span>⌂</span>الرئيسية</button><button class="navbtn" onclick="navTo('orders',this)"><span>▤</span>طلباتي</button><button class="navbtn" onclick="navTo('account',this)"><span>◉</span>حسابي</button></div></div>
 
-<section id="techAuth" class="screen">
-<div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب الصنيعي</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<button class="btn" onclick="go('techReg')">طلب انضمام جديد ‹</button>
-<div class="card"><h3>عندي حساب، تسجيل دخول</h3>
-<input id="wLoginPhone" type="tel" placeholder="رقم الهاتف"><input id="wLoginPass" type="password" placeholder="كلمة السر">
-<button class="btn2" onclick="login('w')">دخول</button></div></section>
-
-<section id="clientReg" class="screen">
-<div class="head"><button class="back" onclick="go('clientAuth')">›</button><h1>بيانات العميل</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div class="card"><input id="uName" placeholder="الاسم بالكامل">
-<input id="uPhone" type="tel" placeholder="رقم الهاتف 01xxxxxxxxx">
-<input id="uArea" placeholder="المحافظة والمنطقة">
-<input id="uPass" type="password" placeholder="كلمة السر 6 أو أكتر">
-<button class="btn" onclick="regClient()">إنشاء الحساب ‹</button></div></section>
-
-<section id="techReg" class="screen">
-<div class="head"><button class="back" onclick="go('techAuth')">›</button><h1>طلب انضمام صنيعي</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div class="card"><input id="wName" placeholder="الاسم بالكامل">
-<input id="wPhone" type="tel" placeholder="رقم الهاتف 01xxxxxxxxx">
-<input id="wNid" inputmode="numeric" maxlength="14" placeholder="الرقم القومي 14 رقم">
-<select id="wJob"></select><input id="wArea" placeholder="مناطق العمل">
-<input id="wExp" type="number" min="0" max="60" placeholder="سنوات الخبرة">
-<label>صورة بطاقة الهوية للتوثيق</label>
-<input type="file" accept="image/*" onchange="prevId.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prevId">
-<input id="wPass" type="password" placeholder="كلمة السر 6 أو أكتر">
-<button class="btn" onclick="regTech()">إرسال طلب الانضمام ‹</button>
-<p class="muted center">حساب واحد لكل رقم قومي، ولن تظهر للعملاء إلا بعد موافقة الإدارة</p></div></section>
-
-<section id="home" class="screen">
-<div class="head"><span class="sp"></span><h1>الرئيسية</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div class="srow"><span class="ibox"><i class="fa-solid fa-location-dot"></i></span>
-<div>موقعك الحالي<br><b id="locTxt">لم يتم التحديد</b></div>
-<button class="btn2" style="width:auto;margin-right:auto" onclick="getLoc()">تحديد</button></div>
-<input placeholder="ابحث عن خدمة..." oninput="searchJobs(this.value)">
-<div class="offer"><span class="badge">عرض اليوم</span><h2>خصم 20% على أول طلب</h2>
-<div class="muted">فنيون موثّقون • سعر ثابت بعد المعاينة • ضمان على العمل</div></div>
-<h3>اختر الخدمة</h3><div class="cats" id="cats"></div>
-<button class="btn2" onclick="checkOrder()">متابعة طلبي الحالي</button>
-<button class="btn2" onclick="showHistory()">سجل طلباتي</button>
-<div id="historyBox"></div>
-<button class="btn2" onclick="editMe()">تعديل بياناتي وعنواني</button>
-<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
-
-<section id="list" class="screen">
-<div class="head"><button class="back" onclick="go('home')">›</button><h1 id="listTitle"></h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div id="listBox"></div></section>
-
-<section id="request" class="screen">
-<div class="head"><button class="back" onclick="go('list')">›</button><h1>طلب الخدمة</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div id="techCard"></div>
-<div class="card"><textarea id="rDesc" placeholder="وصف العطل"></textarea>
-<label>صور العطل (اختياري)</label>
-<input type="file" accept="image/*" onchange="prev.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prev">
-<input id="rArea" placeholder="العنوان بالتفصيل">
-<div class="row"><input id="rDate" type="date"><input id="rTime" type="time"></div>
-<select id="rPay"><option>نقداً</option><option>إلكتروني</option></select>
-<input id="rNote" placeholder="ملاحظات إضافية للصنيعي">
-<div class="srow"><span class="ibox"><i class="fa-solid fa-money-bill-wave"></i></span>
-<div>رسوم المعاينة<br><span class="muted">تُدفع عند وصول الفني وتُخصم من السعر النهائي</span></div>
-<b class="gold" style="margin-right:auto;font-size:24px">100 جنيهاً</b></div>
-<button class="btn" onclick="reviewReq()">مراجعة الطلب ‹</button></div></section>
-
-<section id="review" class="screen">
-<div class="head"><button class="back" onclick="go('request')">›</button><h1>مراجعة الطلب</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div id="reviewBox"></div><button class="btn" onclick="sendRequest()">تأكيد الطلب ‹</button></section>
-
-<section id="wait" class="screen">
-<div class="head"><button class="back" onclick="go('home')">›</button><h1>انتظار القبول</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div class="circleTimer" id="cTimer"><span class="muted">الوقت المتبقي لقبول الفني</span><b id="cTime">02:00</b><span class="muted">دقيقة</span></div>
-<p class="center">جارٍ إرسال طلبك إلى الصنيعي الذي اخترته...</p><div class="card" id="waitSteps"></div>
-<button class="btn" onclick="checkOrder()">تحديث حالة الطلب ‹</button>
-<button class="btnRed" onclick="cancelReq()">✕ إلغاء الطلب</button></section>
-
-<section id="track" class="screen">
-<div class="head"><button class="back" onclick="go('home')">›</button><h1>التتبع بعد القبول</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div id="trackBox"></div></section>
-
-<section id="approve" class="screen">
-<div class="head"><button class="back" onclick="go('home')">›</button><h1>الموافقة على السعر</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<p class="center muted">عاين الفني العطل، راجع تفاصيل العمل والسعر قبل أن تبدأ</p><div id="approveBox"></div></section>
-
-<section id="chat" class="screen">
-<div class="head"><button class="back" onclick="checkOrder()">›</button><h1>المحادثة</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div id="chatBox"></div>
-<div class="row"><input id="chatTxt" placeholder="اكتب رسالة"><button class="btn" style="width:auto" onclick="sendMsg()">إرسال</button></div></section>
-
-<section id="done" class="screen">
-<div class="center gold" style="font-size:76px"><i class="fa-solid fa-circle-check"></i></div>
-<div class="head"><span class="sp"></span><h1>اكتمل <span class="gold">العمل</span></h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div id="doneBox"></div>
-<div class="card"><h3 class="center">قيّم تجربتك</h3><div class="stars" id="stars"></div>
-<textarea id="rateTxt" placeholder="اكتب رأيك..."></textarea></div>
-<button class="btn" onclick="sendRate()">إرسال التقييم ‹</button>
-<button class="btn2" onclick="complaint()">تقديم شكوى (خلال 48 ساعة)</button>
-<button class="btn2" onclick="refund()">طلب استرداد أموال</button>
-<button class="btn2" onclick="go('home')">الرئيسية</button></section>
-
-<section id="techHome" class="screen">
-<div class="head"><span class="sp"></span><h1>طلب جديد</h1><span class="sp"></span></div><div class="divider">🔧</div>
-<div class="card line"><span>متاح لاستقبال الطلبات</span>
-<button class="btn2" style="width:auto" id="availBtn" onclick="toggleAvail()">متاح ●</button></div>
-<div class="card center"><div class="muted">ينتهي القبول خلال</div>
-<div class="timer" id="timer">02:00</div><div class="bar"><i id="bar" style="width:100%"></
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* إعداد Firebase الحالي للمشروع. لا تضع كلمة مرور أو مفتاح خاص هنا. */
+const firebaseConfig={apiKey:"AIzaSyCkZYpAJ1yrg6suNRilrR-3umt4MWqW4MU",authDomain:"alsanayie.firebaseapp.com",projectId:"alsanayie",storageBucket:"alsanayie.firebasestorage.app",messagingSenderId:"386859628043",appId:"1:386859628043:web:dc81082062575ab91ff90e",measurementId:"G-6LEMHEWD8T"};
+/* بعد أول تسجيل دخول لحسابك: انسخ UID من Firebase Authentication وضعه هنا، ثم ضع نفس القيمة في firestore.rules. */
+const OWNER_UID="PUT_OWNER_UID_HERE";
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+let me=null,profile=null,selectedJob="",selectedTech=null,allServices=["سباكة","كهرباء","نجارة","نقاشة ودهانات","تكييف وتبريد","أجهزة منزلية","ألوميتال","نقل وعفش","تنظيف","أخرى"];
+const serviceIcons={"سباكة":"🚰","كهرباء":"💡","نجارة":"🪚","نقاشة ودهانات":"🎨","تكييف وتبريد":"❄️","أجهزة منزلية":"🧺","ألوميتال":"🪟","نقل وعفش":"🚚","تنظيف":"🧹","أخرى":"🛠️"};
+const $=id=>document.getElementById(id);
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3200)}
+function cleanPhone(p){return (p||"").replace(/\D/g,"").replace(/^0020/,"").replace(/^20/,"").replace(/^0/,"")}
+function emailFor(p){return cleanPhone(p)+"@alsanayie.app"}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function authMode(m){$("loginFields").classList.toggle("hidden",m!=="login");$("registerFields").classList.toggle("hidden",m!=="register");$("loginTab").classList.toggle("ghost",m!=="login");$("registerTab").classList.toggle("ghost",m!=="register")}
+function toggleWorkerFields(){$("workerFields").classList.toggle("hidden",$("regRole").value!=="technician")}
+function errorText(e){return ({"auth/email-already-in-use":"رقم الموبايل مسجل بالفعل","auth/invalid-credential":"رقم الموبايل أو كلمة المرور غير صحيحة","auth/weak-password":"كلمة المرور ضعيفة","auth/network-request-failed":"راجع اتصال الإنترنت","permission-denied":"قواعد حماية قاعدة البيانات محتاجة مراجعة","auth/too-many-requests":"محاولات كثيرة، حاول لاحقاً"})[e.code]||e.message||"حصل خطأ غير متوقع"}
+async function register(){
+ const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),area=$("regArea").value.trim(),pass=$("regPass").value,role=$("regRole").value,job=$("regJob").value;
+ if(!name||cleanPhone(phone).length<10||!area||pass.length<6)return toast("راجع الاسم والموبايل والمنطقة وكلمة المرور");
+ try{const cred=await auth.createUserWithEmailAndPassword(emailFor(phone),pass);
+ const data={uid:cred.user.uid,name,phone,area,role,status:role==="technician"?"pending":"active",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(role==="technician")data.job=job;
+ await db.collection("users").doc(cred.user.uid).set(data);
+ toast(role==="technician"?"تم إرسال طلب الانضمام للمراجعة":"تم إنشاء حسابك");await loadUser(cred.user);
+ }catch(e){toast(errorText(e))}
+}
+async function login(){const p=$("loginPhone").value,pass=$("loginPass").value;if(!p||!pass)return toast("اكتب رقم الموبايل وكلمة المرور");try{const c=await auth.signInWithEmailAndPassword(emailFor(p),pass);await loadUser(c.user)}catch(e){toast(errorText(e))}}
+auth.onAuthStateChanged(async u=>{if(!u){me=null;profile=null;$("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("bottomNav").classList.add("hidden");return}try{await loadUser(u)}catch(e){toast(errorText(e));await auth.signOut()}});
+async function loadUser(u){
+ me=u;const s=await db.collection("users").doc(u.uid).get();if(!s.exists){toast("ملف الحساب غير موجود");await auth.signOut();return}
+ profile=s.data();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("bottomNav").classList.remove("hidden");$("greeting").textContent="أهلاً، "+profile.name;
+ ["clientArea","workerArea","ownerArea"].forEach(x=>$(x).classList.add("hidden"));
+ if(u.uid===OWNER_UID && OWNER_UID!=="PUT_OWNER_UID_HERE"){ $("ownerArea").classList.remove("hidden");loadAdmin(); }
+ else if(profile.role==="client"){ $("clientArea").classList.remove("hidden");renderServices();loadMyOrders(); }
+ else if(profile.role==="technician"){ $("workerArea").classList.remove("hidden");$("workerStatus").innerHTML=profile.status==="approved"?"<span class='tag'>حسابك مفعل</span> تقدر تستقبل طلبات الشغل.":profile.status==="pending"?"<span class='status'>طلبك تحت المراجعة</span> هنبلغك بعد قرار الإدارة.":"<span class='status'>الحساب غير مفعل</span>";loadIncoming();}
+ else {toast("الحساب ليس له صلاحية دخول");await auth.signOut();}
+}
+function renderServices(list=allServices){$("servicesGrid").innerHTML=list.map(s=>`<button class="service" onclick="chooseJob('${s}')"><span class="ico">${serviceIcons[s]||"🛠️"}</span><b>${s}</b><small>اعرض الصنايعية المتاحين</small></button>`).join("")}
+function filterServices(){const q=$("serviceSearch").value.trim();renderServices(allServices.filter(s=>s.includes(q)))}
+async function chooseJob(job){
+ selectedJob=job;$("techResults").classList.remove("hidden");$("techTitle").textContent="صنايعية "+job;$("techList").innerHTML="<div class='empty'>بنبحث عن الصنايعية المتاحين...</div>";$("orderPanel").classList.add("hidden");
+ try{const snap=await db.collection("users").where("role","==","technician").where("status","==","approved").where("job","==",job).get();if(snap.empty){$("techList").innerHTML="<div class='empty'>مفيش صنايعية معتمدين في التخصص ده حالياً.</div>";return}
+ $("techList").innerHTML="";snap.forEach(d=>{const t=d.data();$("techList").insertAdjacentHTML("beforeend",`<div class="tech"><div class="tech-top"><div class="row" style="align-items:center"><div class="avatar">🧰</div><div><div class="tech-name">${safe(t.name)}</div><div class="muted">${safe(t.job)} • ${safe(t.area)}</div></div></div><span class="tag">معتمد</span></div><button class="btn block" onclick="selectTech('${d.id}')">اختيار الصنايعي</button></div>`)})}
+ catch(e){$("techList").textContent=errorText(e)}
+}
+function backServices(){$("techResults").classList.add("hidden");$("orderPanel").classList.add("hidden")}
+async function selectTech(uid){try{const d=await db.collection("users").doc(uid).get();if(!d.exists||d.data().status!=="approved")return toast("الصنايعي غير متاح حالياً");selectedTech={uid,...d.data()};$("selectedTechInfo").textContent="الصنايعي المختار: "+selectedTech.name+" — "+selectedTech.job;$("orderPanel").classList.remove("hidden");$("orderPanel").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){toast(errorText(e))}}
+async function createOrder(){
+ if(!selectedTech)return toast("اختار الصنايعي الأول");const problem=$("problem").value.trim(),address=$("address").value.trim();if(!problem||!address)return toast("اكتب وصف العطل والعنوان");
+ try{await db.collection("orders").add({clientId:me.uid,clientName:profile.name,clientPhone:profile.phone,techId:selectedTech.uid,techName:selectedTech.name,job:selectedJob,problem,address,date:$("visitDate").value,time:$("visitTime").value,payment:$("payment").value,status:"new",createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast("طلبك اتبعت للصنايعي");$("problem").value="";$("address").value="";$("orderPanel").classList.add("hidden");loadMyOrders()}catch(e){toast(errorText(e))}
+}
+const statusLabels={new:"طلب جديد",accepted:"الصنايعي قبل الطلب",priced:"السعر في انتظار موافقتك",approved:"وافقت على السعر",completed:"تم تنفيذ الطلب",cancelled:"ملغي"};
+async function loadMyOrders(){
+ const box=$("myOrders");box.innerHTML="<div class='empty'>جارٍ تحميل طلباتك...</div>";
+ try{const snap=await db.collection("orders").where("clientId","==",me.uid).get();if(snap.empty){box.innerHTML="<div class='empty'>لسه معندكش طلبات. اختار خدمة وابدأ أول طلب.</div>";return}box.innerHTML="";snap.forEach(d=>{const o=d.data();box.insertAdjacentHTML("beforeend",`<div class="item"><b>${safe(o.job)} — ${safe(o.techName)}</b><p>${safe(o.problem)}</p><span class="status">${safe(statusLabels[o.status]||o.status)}</span>${o.price?`<p class="price">${safe(o.price)} جنيه</p>`:""}${o.status==="priced"?`<button class="btn block" onclick="acceptPrice('${d.id}')">موافقة على السعر</button>`:""}</div>`)})}catch(e){box.textContent=errorText(e)}
+}
+async function loadIncoming(){
+ const box=$("incoming");box.innerHTML="<div class='empty'>جارٍ تحميل الطلبات...</div>";
+ try{const snap=await db.collection("orders").where("techId","==",me.uid).get();if(snap.empty){box.innerHTML="<div class='empty'>مفيش طلبات جديدة حالياً.</div>";return}box.innerHTML="";snap.forEach(d=>{const o=d.data();let actions="";if(o.status==="new")actions=`<button class="btn block" onclick="updateOrder('${d.id}','accepted')">قبول الطلب</button>`;if(o.status==="accepted")actions=`<input class="field" id="price_${d.id}" type="number" min="1" placeholder="السعر بالجنيه"><button class="btn block" onclick="setPrice('${d.id}')">إرسال السعر</button>`;if(o.status==="approved")actions=`<button class="btn block" onclick="updateOrder('${d.id}','completed')">تأكيد إتمام العمل</button>`;box.insertAdjacentHTML("beforeend",`<div class="item"><b>${safe(o.job)} — ${safe(o.clientName)}</b><p>${safe(o.problem)}</p><p>${safe(o.address)} • ${safe(o.date||"موعد غير محدد")} ${safe(o.time||"")}</p><span class="status">${safe(statusLabels[o.status]||o.status)}</span>${actions}</div>`)})}catch(e){box.textContent=errorText(e)}
+}
+async function updateOrder(id,status){try{await db.collection("orders").doc(id).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("تم تحديث الطلب");loadIncoming()}catch(e){toast(errorText(e))}}
+async function setPrice(id){const price=Number($("price_"+id).value);if(!Number.isFinite(price)||price<1)return toast("اكتب سعر صحيح");try{await db.collection("orders").doc(id).update({price,status:"priced",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("تم إرسال السعر للعميل");loadIncoming()}catch(e){toast(errorText(e))}}
+async function acceptPrice(id){try{await db.collection("orders").doc(id).update({status:"approved",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("تمت الموافقة على السعر");loadMyOrders()}catch(e){toast(errorText(e))}}
+async function loadAdmin(){
+ const p=$("pendingTechs"),a=$("allOrders");p.innerHTML="جارٍ التحميل...";a.innerHTML="جارٍ التحميل...";
+ try{const [ts,os]=await Promise.all([db.collection("users").where("role","==","technician").where("status","==","pending").get(),db.collection("orders").get()]);$("adminStats").innerHTML=`<div class="panel"><div class="muted">طلبات معلقة</div><div class="price">${ts.size}</div></div><div class="panel"><div class="muted">إجمالي الطلبات</div><div class="price">${os.size}</div></div>`;p.innerHTML="";if(ts.empty)p.innerHTML="<div class='empty'>لا توجد طلبات انضمام معلقة.</div>";ts.forEach(d=>{const t=d.data();p.insertAdjacentHTML("beforeend",`<div class="item"><b>${safe(t.name)}</b><p>${safe(t.phone)} • ${safe(t.job)} • ${safe(t.area)}</p><button class="btn block" onclick="approveTech('${d.id}')">موافقة وتفعيل</button></div>`)});a.innerHTML="";if(os.empty)a.innerHTML="<div class='empty'>لا توجد طلبات بعد.</div>";os.forEach(d=>{const o=d.data();a.insertAdjacentHTML("beforeend",`<div class="item"><b>${safe(o.job)} — ${safe(o.clientName)}</b><p>${safe(o.techName)} • ${safe(statusLabels[o.status]||o.status)}</p></div>`)})}
+ catch(e){p.textContent=errorText(e);a.textContent=errorText(e)}
+}
+async function approveTech(id){try{await db.collection("users").doc(id).update({status:"approved",approvedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("تم اعتماد الصنايعي");loadAdmin()}catch(e){toast(errorText(e))}}
+async function logout(){await auth.signOut()}
+function navTo(which,btn){document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));btn.classList.add("active");if(which==="orders"){if(profile?.role==="client")$("myOrders").scrollIntoView({behavior:"smooth"});else if(profile?.role==="technician")$("incoming").scrollIntoView({behavior:"smooth"})}else if(which==="account")$("greeting").scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}
+</script>
+</body></html>

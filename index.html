@@ -7,37 +7,8 @@
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#080b12;color:#fff;padding:0 14px 90px;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 80% 0,#f5c54233,transparent 35%),radial-gradient(circle at 10% 90%,#ff8a0026,transparent 35%);pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 80% 0,#f5c54233,transparent 35%),radial-gradient(circle at 10% 90%,#ff8a0026,transparent 35%)}
 #splash{position:fixed;inset:0;background:#080b12;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .6s 1.6s forwards}
 #splash .logo{font-size:76px;animation:pop .8s}
 #splash h1{font-size:44px;margin:0}
-@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes out{to{opacity:0;visibility:hidden}}
-@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
-@keyframes shine{to{background-position:200% center}}
-.gold{background:linear-gradient(90deg,#b8860b,#ffe27a,#f5c542,#fff3b0,#b8860b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
-.hero{text-align:center;padding:28px 8px 8px;animation:up .6s}
-.hero .logo{font-size:58px;filter:drop-shadow(0 8px 18px #f5c54266)}
-.hero h1{font-size:42px;margin:2px}
-.hero p{color:#aab;margin:4px}
-.stats{display:flex;gap:8px;margin:16px 0}
-.stat{flex:1;background:#ffffff10;border:1px solid #f5c54233;border-radius:16px;padding:12px;text-align:center;backdrop-filter:blur(8px)}
-.stat b{display:block;color:#f5c542;font-size:20px}
-.card{background:linear-gradient(150deg,#ffffff14,#ffffff06);border:1px solid #f5c5423d;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 14px 34px #0009;animation:up .45s;backdrop-filter:blur(10px)}
-input,select,button{width:100%;padding:14px;margin:6px 0;border-radius:13px;border:1px solid #ffffff22;font-size:16px}
-input,select{background:#0d1320;color:#fff;outline:none}
-input:focus,select:focus{border-color:#f5c542;box-shadow:0 0 0 3px #f5c5422b}
-button{background:linear-gradient(90deg,#f5c542,#ff8a00);color:#161006;font-weight:bold;border:0;cursor:pointer;transition:.15s}
-button:active{transform:scale(.97)}
-button.ghost{background:#ffffff14;color:#fff}
-button.red{background:linear-gradient(90deg,#e74c3c,#c0392b);color:#fff}
-button.green{background:linear-gradient(90deg,#2ecc71,#149a52);color:#fff}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.job{background:linear-gradient(160deg,#1b2438,#101827);border:1px solid #f5c54233;border-radius:18px;padding:16px 2px;text-align:center;cursor:pointer;transition:.2s}
-.job span{display:block;font-size:34px;filter:sepia(1) saturate(6) hue-rotate(2deg) drop-shadow(0 4px 8px #f5c54255)}
-.job.on{border-color:#f5c542;background:#33290f;transform:translateY(-3px);box-shadow:0 10px 22px #f5c54233}
-.badge{background:linear-gradient(90deg,#f5c542,#ff8a00);color:#111;padding:3px 11px;border-radius:20px;font-size:13px;font-weight:bold}
-.row{display:flex;gap:8px}.row button{flex:1}
-.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f5c542,#ff8a00);color:#111;font-size:26px;font-weight:bold;display:flex;align-items:center;justify-content:center;float:right;margin-left:12px;box-shadow:0 8px 20px #f5c54244}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:scale(1

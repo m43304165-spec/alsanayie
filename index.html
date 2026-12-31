@@ -1,348 +1,388 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الصنيعي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-*{box-sizing:border-box;font-family:Cairo,Arial}
-body{margin:0;color:#f7ecd2;background:radial-gradient(500px 260px at 50% -40px,#5a430c88,transparent),#080706}
-.wrap{max-width:520px;margin:auto;padding:14px 16px 40px;min-height:100vh}
-.logo{text-align:center;font-size:42px;font-weight:900;color:#e8b33d;cursor:pointer}
-.head{display:flex;align-items:center;justify-content:space-between}.head h1{font-size:28px;color:#fff}
-.back{width:46px;height:46px;border-radius:50%;border:1.5px solid #e8b33d;background:#14110c;color:#e8b33d;font-size:22px;cursor:pointer}.sp{width:46px}
-.divider{text-align:center;color:#e8b33d;margin-bottom:14px}
-.card{background:linear-gradient(165deg,#1d180f,#0d0b08);border:1px solid #a07c2c;border-radius:20px;padding:16px;margin:12px 0}
-input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:14px;font-size:16px}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#fff0b8,#e8b33d,#b57f0e);color:#1c1202;font-size:19px;font-weight:900;margin:8px 0;cursor:pointer}
-.btn .arr{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#171106;color:#e8b33d;align-items:center;justify-content:center;margin-right:10px}
-.btn2{width:100%;padding:14px;border-radius:16px;background:#171208;color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
-.btnRed{width:100%;padding:14px;border-radius:16px;background:#1c0d0d;color:#ff6b6b;border:1px solid #a33;font-weight:800;margin:6px 0;cursor:pointer}
-.screen{display:none}.screen.on{display:block}.gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}
-.role{padding:26px;text-align:center;cursor:pointer}
-.ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1c1202;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c)}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#0a0906;color:#f7ecd2}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.logo{text-align:center;font-size:42px;font-weight:bold;color:#e8b33d}
+h1{text-align:center;color:#fff}
+.card{background:#171208;border:1px solid #a07c2c;border-radius:20px;padding:18px;margin:12px 0}
+.role{text-align:center;cursor:pointer;padding:28px}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:14px;font-size:16px}
+.btn{width:100%;padding:16px;border:0;border-radius:16px;background:#e8b33d;color:#1c1202;font-size:19px;font-weight:bold;margin:8px 0;cursor:pointer}
+.btn2{width:100%;padding:14px;border-radius:16px;background:#171208;color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:bold;margin:6px 0;cursor:pointer}
+.screen{display:none}.on{display:block}
+.gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:#14110c;border:1px solid #a07c2c;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;cursor:pointer;font-size:14px}
-.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;align-items:center;justify-content:center;font-size:26px;color:#e8b33d;border:1px solid #e8b33d}
-.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.cat{background:#14110c;border:1px solid #a07c2c;border-radius:16px;padding:16px 2px;text-align:center;font-weight:bold;cursor:pointer}
 .line{display:flex;justify-content:space-between;border-bottom:1px solid #4a3a17;padding:11px 0}
-.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d;flex:none}
-.avatarBox{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1c1202;background:#e8b33d;flex:none}
-.photoPick{text-align:center}.photoPick img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d}
-.offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#5a430c,#171208);border:1px solid #e8b33d;margin:12px 0}
-.badge{background:#e8b33d;color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
-.stars{font-size:44px;text-align:center;color:#5a4718;cursor:pointer}.stars .on{color:#ffc93d}
-img.fault{width:100%;border-radius:14px}a{text-decoration:none}
-.wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d,#a9760c);color:#241a05;border-radius:24px;padding:22px;margin:12px 0}
-</style>
-<script>
-function go(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
-document.getElementById(id).classList.add("on");window.scrollTo(0,0)}
-function preview(input,imgId){if(input.files[0])document.getElementById(imgId).src=URL.createObjectURL(input.files[0])}
-</script>
-</head><body><div class="wrap">
-<div class="logo" onclick="goHome()">الصنيعي</div>
+img.pic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #e8b33d;display:block;margin:auto}
+</style></head><body><div class="wrap">
+<div class="logo">الصنيعي</div>
 
-<section id="role" class="screen on">
-<div class="head"><span class="sp"></span><h1>اختر نوع الحساب</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div class="card role" onclick="go('clientAuth')"><div class="ic"><i class="fa-solid fa-user"></i></div>
-<h2>أنا عميل</h2><div class="muted">أحتاج إلى فني لإصلاح عطل</div></div>
-<div class="card role" onclick="go('techAuth')"><div class="ic"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div></section>
+<div id="role" class="screen on">
+<h1>اختر نوع الحساب</h1>
+<div class="card role" onclick="go('clientAuth')"><h2>أنا عميل</h2><div class="muted">أحتاج إلى فني لإصلاح عطل</div></div>
+<div class="card role" onclick="go('techAuth')"><h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div>
+</div>
 
-<section id="clientAuth" class="screen">
-<div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب العميل</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div class="card">
+<div id="clientAuth" class="screen">
+<h1>حساب العميل</h1><div class="card">
 <label>الاسم بالكامل</label><input id="uName">
-<label>رقم الهاتف</label><input id="uPhone" type="tel" placeholder="01xxxxxxxxx">
+<label>رقم الهاتف</label><input id="uPhone" type="tel">
 <label>المحافظة والمنطقة</label><input id="uArea">
-<button class="btn" onclick="reg('client')">إنشاء حساب / دخول <span class="arr">‹</span></button>
-<p class="muted center">الصورة اختيارية، تقدر تضيفها بعدين من ملفك الشخصي</p></div></section>
+<button class="btn" onclick="reg('client')">إنشاء حساب / دخول</button>
+<button class="btn2" onclick="go('role')">رجوع</button>
+</div></div>
 
-<section id="techAuth" class="screen">
-<div class="head"><button class="back" onclick="go('role')">›</button><h1>حساب الصنيعي</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div class="card">
-<div class="photoPick"><img id="wPrev" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
-<label>صورتك الشخصية، هتظهر للعملاء</label>
-<input id="wPhoto" type="file" accept="image/*" onchange="preview(this,'wPrev')"></div>
+<div id="techAuth" class="screen">
+<h1>حساب الصنيعي</h1><div class="card">
+<img class="pic" id="wPrev" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+<label>صورتك الشخصية</label>
+<input id="wPhoto" type="file" accept="image/*" onchange="preview(this)">
 <label>الاسم بالكامل</label><input id="wName">
-<label>رقم الهاتف</label><input id="wPhone" type="tel" placeholder="01xxxxxxxxx">
-<label>المهنة</label><select id="wJob"></select>
+<label>رقم الهاتف</label><input id="wPhone" type="tel">
+<label>المهنة</label>
+<select id="wJob">
+<option>سباكة</option><option>كهرباء</option><option>نجارة</option><option>نقاشة</option>
+<option>سيراميك</option><option>محارة</option><option>جبس بورد</option><option>رخام</option>
+<option>ألوميتال</option><option>زجاج</option><option>حدادة</option><option>تكييف</option>
+<option>غسالات</option><option>ثلاجات</option><option>سخانات</option><option>أجهزة</option>
+<option>دش</option><option>كاميرات</option><option>تنجيد</option><option>نقل عفش</option>
+<option>تنظيف</option><option>مكافحة حشرات</option><option>عزل</option><option>أخرى</option>
+</select>
 <label>مناطق العمل</label><input id="wArea">
-<label>سنوات الخبرة</label><input id="wExp" type="number" min="0" max="60">
-<button class="btn" onclick="reg('tech')">إرسال طلب انضمام / دخول <span class="arr">‹</span></button>
-<p class="muted center">لن تظهر للعملاء إلا بعد موافقة الإدارة</p></div></section>
+<label>سنوات الخبرة</label><input id="wExp" type="number">
+<button class="btn" onclick="reg('tech')">إرسال طلب انضمام / دخول</button>
+<button class="btn2" onclick="go('role')">رجوع</button>
+</div></div>
 
-<section id="home" class="screen">
-<div class="head"><span class="sp"></span><h1>الرئيسية</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+<div id="home" class="screen">
+<h1>الرئيسية</h1>
 <div id="meCard"></div>
-<button class="btn2" onclick="openProfile()"><i class="fa-solid fa-user gold"></i> ملفي الشخصي</button>
-<input placeholder="ابحث عن خدمة..." oninput="searchJobs(this.value)">
-<div class="offer"><span class="badge">عرض اليوم</span><h2>خصم 20% على أول طلب</h2>
-<div class="muted">فنيون موثّقون • سعر ثابت بعد المعاينة • ضمان على العمل</div></div>
-<h3>اختر الخدمة</h3><div class="cats" id="cats"></div><div id="myReq"></div>
-<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+<button class="btn2" onclick="openProfile()">ملفي الشخصي</button>
+<h3>اختر الخدمة</h3><div class="cats" id="cats"></div>
+<div id="myReq"></div>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button>
+</div>
 
-<section id="profile" class="screen">
-<div class="head"><button class="back" onclick="goHome()">›</button><h1>الملف الشخصي</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="profileBox"></div>
-<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+<div id="profile" class="screen">
+<h1>الملف الشخصي</h1><div id="profileBox"></div>
+<button class="btn2" onclick="goHome()">رجوع</button>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button>
+</div>
 
-<section id="list" class="screen">
-<div class="head"><button class="back" onclick="go('home')">›</button><h1 id="listTitle"></h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="listBox"></div>
-<button class="btn" onclick="curTech='';openReq()">طلب أقرب فني متاح <span class="arr">‹</span></button></section>
+<div id="list" class="screen">
+<h1 id="listTitle"></h1><div id="listBox"></div>
+<button class="btn" onclick="curTech='';openReq()">طلب أقرب فني متاح</button>
+<button class="btn2" onclick="go('home')">رجوع</button>
+</div>
 
-<section id="request" class="screen">
-<div class="head"><button class="back" onclick="go('list')">›</button><h1>طلب الخدمة</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="techCard"></div><div class="card">
+<div id="request" class="screen">
+<h1>طلب الخدمة</h1><div id="techCard"></div><div class="card">
 <label>وصف العطل</label><textarea id="rDesc"></textarea>
-<label>صورة العطل (اختياري)</label><input id="rPhoto" type="file" accept="image/*" onchange="preview(this,'rPrev')">
-<img class="fault" id="rPrev">
 <label>العنوان بالتفصيل</label><input id="rArea">
-<label>طريقة الدفع</label><select id="rPay"><option>نقداً</option><option>إلكتروني</option></select>
 <div class="line"><span>رسوم المعاينة</span><b class="gold">100 جنيهاً</b></div>
-<button class="btn" onclick="sendRequest()">تأكيد الطلب <span class="arr">‹</span></button></div></section>
+<button class="btn" onclick="sendRequest()">تأكيد الطلب</button>
+<button class="btn2" onclick="go('list')">رجوع</button>
+</div></div>
 
-<section id="techHome" class="screen">
-<div class="head"><span class="sp"></span><h1>طلباتي</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="techMe"></div>
-<button class="btn2" onclick="openProfile()"><i class="fa-solid fa-user gold"></i> ملفي الشخصي</button>
-<div class="card line"><span>متاح لاستقبال الطلبات</span>
-<button class="btn2" style="width:auto" id="availBtn" onclick="toggleAvail()">متاح ●</button></div>
-<div id="techBox"></div><div id="walletBox"></div>
-<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+<div id="techHome" class="screen">
+<h1>طلباتي</h1><div id="techMe"></div>
+<button class="btn2" onclick="openProfile()">ملفي الشخصي</button>
+<div id="techBox"></div>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button>
+</div>
 
-<section id="admin" class="screen">
-<div class="head"><span class="sp"></span><h1>حساب المالك</h1><span class="sp"></span></div>
-<div class="divider"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-<div id="adminMe"></div>
-<button class="btn2" onclick="openProfile()"><i class="fa-solid fa-user gold"></i> ملفي الشخصي</button>
+<div id="admin" class="screen">
+<h1>حساب المالك</h1><div id="adminMe"></div>
+<button class="btn2" onclick="openProfile()">ملفي الشخصي</button>
 <div id="adminBox"></div>
-<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button>
+</div>
 </div>
 
 <script>
-const ADMIN_PHONE="01148383827";
-let db=null,pending=[];
-function whenDB(fn){if(db)fn();else pending.push(fn)}
-function loadScript(src){return new Promise((res,rej)=>{
- let s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;
- document.body.appendChild(s)})}
-(async function(){
- try{
-  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
-  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
-  firebase.initializeApp({apiKey:"AIzaSyCkZYpAJ1yrg6suNRilrR-3umt4MWqW4MU",
-   authDomain:"alsanayie.firebaseapp.com",projectId:"alsanayie",
-   storageBucket:"alsanayie.firebasestorage.app",messagingSenderId:"386859628043",
-   appId:"1:386859628043:web:dc81082062575ab91ff90e",measurementId:"G-6LEMHEWD8T"});
-  db=firebase.firestore();
-  db.settings({experimentalForceLongPolling:true,useFetchStreams:false});
-  pending.forEach(fn=>fn());pending=[];
-  db.collection("users").onSnapshot(s=>{
-   users=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
-  db.collection("requests").orderBy("created","desc").onSnapshot(s=>{
-   reqs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
- }catch(e){}
-})();
-const jobs=[["سباكة","fa-faucet-drip"],["كهرباء","fa-bolt"],["نجارة","fa-hammer"],["نقاشة","fa-paint-roller"],["سيراميك","fa-border-all"],["محارة","fa-trowel"],["جبس بورد","fa-layer-group"],["رخام","fa-gem"],["ألوميتال","fa-door-closed"],["زجاج","fa-window-maximize"],["حدادة","fa-fire"],["تكييف","fa-snowflake"],["غسالات","fa-soap"],["ثلاجات","fa-temperature-low"],["سخانات","fa-fire-flame-curved"],["أجهزة","fa-plug"],["دش","fa-satellite-dish"],["كاميرات","fa-video"],["تنجيد","fa-couch"],["نقل عفش","fa-truck"],["تنظيف","fa-broom"],["مكافحة حشرات","fa-bug"],["عزل","fa-shield-halved"],["أخرى","fa-screwdriver-wrench"]];
-let me=JSON.parse(localStorage.getItem("me")||"null"),users=[],reqs=[],curJob="",curTech="",rate=5;
-document.getElementById("cats").innerHTML=jobs.map(j=>`<div class="cat" data-j="${j[0]}" onclick="openJob('${j[0]}')"><span><i class="fa-solid ${j[1]}"></i></span>${j[0]}</div>`).join("");
-document.getElementById("wJob").innerHTML=jobs.map(j=>`<option>${j[0]}</option>`).join("");
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function clean(p){return String(p).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")}
-function goHome(){go(!me?"role":me.role=="client"?"home":me.role=="tech"?"techHome":"admin")}
+var ADMIN="01148383827";
+var db=null,pending=[];
+var me=null,users=[],reqs=[],curJob="",curTech="";
+try{me=JSON.parse(localStorage.getItem("me")||"null")}catch(e){me=null}
+var jobs=["سباكة","كهرباء","نجارة","نقاشة","سيراميك","محارة","جبس بورد","رخام","ألوميتال","زجاج","حدادة","تكييف","غسالات","ثلاجات","سخانات","أجهزة","دش","كاميرات","تنجيد","نقل عفش","تنظيف","مكافحة حشرات","عزل","أخرى"];
+
+function go(id){
+ var all=document.querySelectorAll(".screen"),i;
+ for(i=0;i<all.length;i++)all[i].className="screen";
+ document.getElementById(id).className="screen on";
+ window.scrollTo(0,0);
+}
+function goHome(){
+ if(!me)go("role");
+ else if(me.role=="client")go("home");
+ else if(me.role=="tech")go("techHome");
+ else go("admin");
+}
 function logout(){me=null;localStorage.removeItem("me");go("role")}
-function searchJobs(v){document.querySelectorAll(".cat").forEach(c=>c.style.display=c.dataset.j.includes(v.trim())?"":"none")}
-function photoData(input){return new Promise(res=>{let f=input.files[0];if(!f)return res("");
- let img=new Image();img.onload=()=>{let s=Math.min(1,320/Math.max(img.width,img.height));
- let c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;
- c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};
- img.onerror=()=>res("");img.src=URL.createObjectURL(f)})}
-function avatar(w){return w.photo?`<img class="avatar" src="${w.photo}">`:`<div class="avatarBox">${esc((w.name||"؟")[0])}</div>`}
-function roleName(w){return w.role=="admin"?"المالك":w.role=="tech"?(w.job||"صنيعي"):"عميل"}
-function userCard(w){return `<div class="card"><div class="row">${avatar(w)}
- <div><h3 style="margin:0">${esc(w.name)} <span class="gold"><i class="fa-solid fa-circle-check"></i></span></h3>
- <div class="muted">${esc(roleName(w))} ${w.exp?"• خبرة "+w.exp+" سنوات":""} • ${esc(w.area||"")}</div>
- <div class="gold">${w.rate?"★ "+(+w.rate).toFixed(1)+" ("+(w.reviews||0)+" تقييم)":""}</div></div></div></div>`}
+function preview(input){
+ if(input.files[0])document.getElementById("wPrev").src=URL.createObjectURL(input.files[0]);
+}
+function esc(s){
+ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function cleanPhone(p){
+ p=String(p).replace(/\D/g,"");
+ if(p.length==12&&p.substring(0,2)=="20")p="0"+p.substring(2);
+ return p;
+}
+function findUser(phone){
+ for(var i=0;i<users.length;i++)if(users[i].phone==phone)return users[i];
+ return null;
+}
+function whenDB(fn){if(db)fn();else pending.push(fn)}
+function saveUser(user){
+ whenDB(function(){
+  db.collection("users").doc(user.phone).set(user,{merge:true}).catch(function(e){
+   alert("الحساب اتفتح بس الحفظ فشل: "+e.message);
+  });
+ });
+}
+function photoData(input,cb){
+ var f=input.files[0];
+ if(!f){cb("");return}
+ var img=new Image();
+ img.onload=function(){
+  var s=Math.min(1,320/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");
+  c.width=img.width*s;c.height=img.height*s;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  cb(c.toDataURL("image/jpeg",0.72));
+ };
+ img.onerror=function(){cb("")};
+ img.src=URL.createObjectURL(f);
+}
+function reg(role){
+ var name=document.getElementById(role=="client"?"uName":"wName").value.trim();
+ var phone=cleanPhone(document.getElementById(role=="client"?"uPhone":"wPhone").value);
+ var area=document.getElementById(role=="client"?"uArea":"wArea").value;
+ if(!/^01[0-9]{9}$/.test(phone)){alert("اكتب رقم هاتف صحيح 11 رقم");return}
+ if(!name){alert("اكتب الاسم");return}
+ var old=findUser(phone);
+ if(old&&old.role!=role&&phone!=ADMIN){alert("الرقم مسجل بنوع حساب مختلف");return}
+ function finish(photo){
+  if(role=="tech"&&phone!=ADMIN&&!photo&&!(old&&old.photo)){
+   alert("حط صورتك الشخصية");return;
+  }
+  var isAdmin=(phone==ADMIN);
+  me={name:name,phone:phone,area:area,
+   role:isAdmin?"admin":role,
+   photo:photo||(old?old.photo:"")||"",
+   job:(!isAdmin&&role=="tech")?document.getElementById("wJob").value:"",
+   exp:(!isAdmin&&role=="tech")?Number(document.getElementById("wExp").value||0):0,
+   ok:isAdmin||role=="client"||!!(old&&old.ok),
+   avail:true,rate:old?old.rate||0:0,reviews:old?old.reviews||0:0,
+   balance:old?old.balance||0:0};
+  localStorage.setItem("me",JSON.stringify(me));
+  saveUser(me);
+  goHome();render();
+  if(role=="tech"&&!me.ok)alert("تم إرسال طلب الانضمام للإدارة");
+ }
+ if(role=="tech")photoData(document.getElementById("wPhoto"),finish);
+ else finish("");
+}
+function roleName(u){
+ if(u.role=="admin")return "المالك";
+ if(u.role=="tech")return u.job||"صنيعي";
+ return "عميل";
+}
+function userCard(u){
+ var pic=u.photo?'<img class="pic" src="'+u.photo+'">':"";
+ return '<div class="card center">'+pic+'<h2>'+esc(u.name)+'</h2>'+
+ '<div class="gold">'+esc(roleName(u))+'</div>'+
+ '<div class="muted">'+esc(u.area||"")+'</div>'+
+ (u.rate?'<div class="gold">★ '+Number(u.rate).toFixed(1)+'</div>':"")+'</div>';
+}
 function openProfile(){
- if(!me)return go("role");
- let mine=reqs.filter(r=>r.clientPhone==me.phone||r.techPhone==me.phone);
- profileBox.innerHTML=`
- <div class="card"><div class="photoPick">
- <img id="pPrev" src="${me.photo||"https://cdn-icons-png.flaticon.com/512/149/149071.png"}">
- <h2 style="margin:8px 0 0">${esc(me.name)}</h2>
- <div class="gold">${esc(roleName(me))}</div>
- <label>${me.photo?"تغيير الصورة":"إضافة صورة (اختياري)"}</label>
- <input id="pPhoto" type="file" accept="image/*" onchange="preview(this,'pPrev')"></div>
- <div class="line"><span>رقم الهاتف</span><b>${esc(me.phone)}</b></div>
- <div class="line"><span>نوع الحساب</span><b>${esc(roleName(me))}</b></div>
- ${me.role=="tech"?`
- <div class="line"><span>التقييم</span><b class="gold">${me.rate?"★ "+(+me.rate).toFixed(1)+" ("+(me.reviews||0)+")":"بدون تقييم بعد"}</b></div>
- <div class="line"><span>حالة الحساب</span><b>${me.ok?"مفعّل ✓":"بانتظار موافقة الإدارة"}</b></div>
- <div class="line"><span>المحفظة</span><b class="gold">${me.balance||0} جنيهاً</b></div>`:""}
- <div class="line"><span>طلباتي</span><b>${mine.length}</b></div>
- <label>الاسم بالكامل</label><input id="pName" value="${esc(me.name)}">
- <label>${me.role=="tech"?"مناطق العمل":"المحافظة والمنطقة"}</label>
- <input id="pArea" value="${esc(me.area||"")}">
- ${me.role=="tech"?`<label>المهنة</label>
- <select id="pJob">${jobs.map(j=>`<option ${j[0]==me.job?"selected":""}>${j[0]}</option>`).join("")}</select>
- <label>سنوات الخبرة</label><input id="pExp" type="number" min="0" max="60" value="${me.exp||0}">`:""}
- <button class="btn" onclick="saveProfile()">حفظ البيانات <span class="arr">‹</span></button>
- ${me.photo?`<button class="btnRed" onclick="removePhoto()">حذف الصورة</button>`:""}
- </div>`;
+ if(!me){go("role");return}
+ var html=userCard(me)+'<div class="card">'+
+ '<div class="line"><span>رقم الهاتف</span><b>'+esc(me.phone)+'</b></div>'+
+ '<div class="line"><span>نوع الحساب</span><b>'+esc(roleName(me))+'</b></div>';
+ if(me.role=="tech"){
+  html+='<div class="line"><span>حالة الحساب</span><b>'+(me.ok?"مفعّل":"بانتظار موافقة الإدارة")+'</b></div>'+
+  '<div class="line"><span>المحفظة</span><b class="gold">'+(me.balance||0)+' جنيهاً</b></div>';
+ }
+ html+='<label>الاسم</label><input id="pName" value="'+esc(me.name)+'">'+
+ '<label>المنطقة</label><input id="pArea" value="'+esc(me.area||"")+'">'+
+ '<label>الصورة (اختياري)</label><input id="pPhoto" type="file" accept="image/*">'+
+ '<button class="btn" onclick="saveProfile()">حفظ البيانات</button></div>';
+ document.getElementById("profileBox").innerHTML=html;
  go("profile");
 }
-async function saveProfile(){
- if(!pName.value.trim())return alert("اكتب الاسم");
- let data={name:pName.value.trim(),area:pArea.value};
- let photo=await photoData(pPhoto);if(photo)data.photo=photo;
- if(me.role=="tech"){data.job=pJob.value;data.exp=+pExp.value||0}
- me={...me,...data};localStorage.setItem("me",JSON.stringify(me));
- whenDB(()=>db.collection("users").doc(me.phone).set(data,{merge:true}).catch(()=>{}));
- alert("تم حفظ بياناتك");openProfile();render();
+function saveProfile(){
+ var name=document.getElementById("pName").value.trim();
+ if(!name){alert("اكتب الاسم");return}
+ me.name=name;
+ me.area=document.getElementById("pArea").value;
+ photoData(document.getElementById("pPhoto"),function(photo){
+  if(photo)me.photo=photo;
+  localStorage.setItem("me",JSON.stringify(me));
+  saveUser(me);alert("تم حفظ بياناتك");openProfile();render();
+ });
 }
-function removePhoto(){
- me.photo="";localStorage.setItem("me",JSON.stringify(me));
- whenDB(()=>db.collection("users").doc(me.phone).set({photo:""},{merge:true}).catch(()=>{}));
- openProfile();render();
+function buildCats(){
+ var html="",i;
+ for(i=0;i<jobs.length;i++)
+  html+='<div class="cat" onclick="openJob(\''+jobs[i]+'\')">'+jobs[i]+'</div>';
+ document.getElementById("cats").innerHTML=html;
 }
-async function reg(role){
- let name=(role=="client"?uName:wName).value.trim();
- let phone=clean((role=="client"?uPhone:wPhone).value);
- if(phone.startsWith("20")&&phone.length==12)phone="0"+phone.slice(2);
- if(!/^01[0-9]{9}$/.test(phone))return alert("اكتب رقم هاتف صحيح 11 رقم");
- if(!name)return alert("اكتب الاسم");
- let old=users.find(u=>u.phone==phone);
- if(old&&old.role!=role&&phone!=ADMIN_PHONE)return alert("الرقم مسجل بنوع حساب مختلف");
- let photo=role=="tech"?await photoData(wPhoto):"";
- if(role=="tech"&&phone!=ADMIN_PHONE&&!photo&&!(old&&old.photo))
-  return alert("حط صورتك الشخصية عشان العملاء يشوفوك");
- let isAdmin=phone==ADMIN_PHONE;
- me={name,phone,role:isAdmin?"admin":role,
-     photo:photo||(old&&old.photo)||"",
-     area:(role=="client"?uArea:wArea).value,
-     job:!isAdmin&&role=="tech"?wJob.value:"",
-     exp:!isAdmin&&role=="tech"?+wExp.value||0:0,
-     ok:isAdmin||role=="client"||!!(old&&old.ok),
-     avail:true,rate:(old&&old.rate)||0,reviews:(old&&old.reviews)||0,
-     balance:(old&&old.balance)||0};
- localStorage.setItem("me",JSON.stringify(me));
- let saved={...me};
- whenDB(()=>db.collection("users").doc(phone).set(saved,{merge:true})
-  .catch(e=>alert("الحساب اتفتح، بس الحفظ فشل: "+e.message)));
- goHome();render();
- if(role=="tech"&&!me.ok)
-  alert("تم إرسال طلب الانضمام للإدارة بصورتك، هتظهر للعملاء بعد التفعيل");
+function openJob(job){
+ curJob=job;
+ document.getElementById("listTitle").textContent=job;
+ var html="",i,u;
+ for(i=0;i<users.length;i++){
+  u=users[i];
+  if(u.role=="tech"&&u.ok&&u.job==job){
+   html+=userCard(u)+'<button class="btn" onclick="curTech=\''+u.phone+'\';openReq()">طلب '+esc(u.name)+'</button>';
+  }
+ }
+ if(!html)html='<div class="card center muted">لا يوجد فنيون متاحون في '+esc(job)+' الآن</div>';
+ document.getElementById("listBox").innerHTML=html;
+ go("list");
 }
-function openJob(j){curJob=j;listTitle.textContent=j;
- let list=users.filter(u=>u.role=="tech"&&u.ok&&u.avail!==false&&u.job==j);
- listBox.innerHTML=list.length?list.map(w=>userCard(w)+
-  `<button class="btn" onclick="curTech='${w.phone}';openReq()">طلب ${esc(w.name)} <span class="arr">‹</span></button>`).join("")
-  :`<div class="card muted center">لا يوجد فنيون متاحون في ${j} الآن</div>`;go("list")}
-function openReq(){let w=users.find(u=>u.phone==curTech);
- techCard.innerHTML=w?userCard(w):`<div class="card center"><b class="gold">${curJob}</b>
- <div class="muted">سيصل الطلب لأقرب فني متاح</div></div>`;go("request")}
-async function sendRequest(){
- if(!rDesc.value.trim())return alert("اكتب وصف العطل");
- if(reqs.find(r=>r.clientPhone==me.phone&&["جديد","مقبول","بدأ العمل"].includes(r.status)))
-  return alert("عندك طلب جارٍ بالفعل");
- let photo=await photoData(rPhoto);
- let data={clientName:me.name,clientPhone:me.phone,clientPhoto:me.photo||"",
-  job:curJob,techPhone:curTech,techName:"",desc:rDesc.value,photo,
-  area:rArea.value||me.area,pay:rPay.value,status:"جديد",quote:null,
-  techDone:false,clientDone:false,rated:false,created:Date.now()};
- whenDB(()=>db.collection("requests").add(data)
-  .catch(e=>alert("إرسال الطلب فشل: "+e.message)));
- alert("تم إرسال الطلب");go("home")}
-function upd(id,data){whenDB(()=>db.collection("requests").doc(id).update(data).catch(()=>{}))}
-function toggleAvail(){me.avail=me.avail===false;
- localStorage.setItem("me",JSON.stringify(me));
- whenDB(()=>db.collection("users").doc(me.phone).set({avail:me.avail},{merge:true}).catch(()=>{}));
- render()}
-function approveTech(phone){whenDB(()=>db.collection("users").doc(phone).update({ok:true}).catch(()=>{}))}
-function deleteTech(phone){whenDB(()=>db.collection("users").doc(phone).delete().catch(()=>{}))}
-function reqHTML(r,mode){
- let client=users.find(u=>u.phone==r.clientPhone)||{name:r.clientName,photo:r.clientPhoto};
- return `<div class="card"><h3>${esc(r.job)} <span class="badge">${esc(r.status)}</span></h3>
- ${mode!="client"?`<div class="row">${avatar(client)}<div><b>${esc(r.clientName)}</b>
- <div class="muted">${esc(r.area)}</div></div></div>`:""}
- <p>${esc(r.desc)}</p>${r.photo?`<img class="fault" src="${r.photo}">`:""}
- <div class="line"><span>رسوم المعاينة</span><b class="gold">100 جنيهاً</b></div>
- ${mode=="tech"&&r.status!="جديد"?`<div class="row">
-  <a href="tel:${r.clientPhone}"><button class="btn2">اتصال</button></a>
-  <a href="https://wa.me/2${r.clientPhone}"><button class="btn2">واتساب</button></a></div>`:""}
- ${mode=="tech"&&r.status=="جديد"?`<div class="row">
-  <button class="btn" onclick="accept('${r.id}')">✔ قبول</button>
-  <button class="btnRed" onclick="upd('${r.id}',{status:'مرفوض من الفني'})">✕ رفض</button></div>`:""}
- ${mode=="tech"&&r.status=="مقبول"&&!r.quote?`
-  <input id="q_${r.id}" placeholder="تفاصيل العمل">
-  <input id="p_${r.id}" type="number" placeholder="السعر النهائي شامل المعاينة">
-  <button class="btn" onclick="sendQuote('${r.id}')">إرسال السعر</button>`:""}
- ${r.quote?`<div class="line"><span>${esc(r.quote.text)}</span><b class="gold">${r.quote.total} جنيهاً</b></div>`:""}
- ${mode=="client"&&r.status=="مقبول"&&r.quote?`
-  <button class="btn" onclick="upd('${r.id}',{status:'بدأ العمل'})">✔ موافق، ابدأ</button>
-  <button class="btnRed" onclick="upd('${r.id}',{status:'مرفوض السعر من العميل'})">✕ غير موافق</button>`:""}
- ${mode=="tech"&&r.status=="بدأ العمل"&&!r.techDone?
-  `<button class="btn" onclick="upd('${r.id}',{techDone:true})">تأكيد انتهاء العمل</button>`:""}
- ${mode=="client"&&r.techDone&&!r.clientDone?
-  `<button class="btn" onclick="clientFinish('${r.id}')">أؤكد استلام الخدمة</button>`:""}
- ${mode=="client"&&r.status=="جديد"?
-  `<button class="btnRed" onclick="cancelReq('${r.id}')">✕ إلغاء الطلب</button>`:""}
- ${mode=="client"&&r.status=="مكتمل"&&!r.rated?`
-  <div class="stars">${[1,2,3,4,5].map(i=>`<span class="${i<=rate?'on':''}" onclick="rate=${i};render()">★</span>`).join("")}</div>
-  <button class="btn" onclick="sendRate('${r.id}')">إرسال التقييم</button>`:""}</div>`}
-function accept(id){if(me.avail===false)return alert("فعّل متاح أولاً");
- upd(id,{status:"مقبول",techPhone:me.phone,techName:me.name})}
-function sendQuote(id){let t=document.getElementById("q_"+id).value.trim();
- let p=+document.getElementById("p_"+id).value;
- if(!t||p<=0)return alert("اكتب تفاصيل العمل وسعر صحيح");
- upd(id,{quote:{text:t,total:p}})}
-function cancelReq(id){let why=prompt("سبب الإلغاء؟");if(why)upd(id,{status:"ملغي: "+why})}
-function clientFinish(id){let r=reqs.find(x=>x.id==id);if(!r||r.clientDone)return;
- upd(id,{clientDone:true,status:"مكتمل",doneAt:Date.now()});
- let tech=users.find(u=>u.phone==r.techPhone);
- if(tech&&r.quote)whenDB(()=>db.collection("users").doc(r.techPhone)
-  .update({balance:(tech.balance||0)+Math.round(r.quote.total*.85)}).catch(()=>{}))}
-function sendRate(id){let r=reqs.find(x=>x.id==id);let w=users.find(u=>u.phone==r.techPhone);
- if(w)whenDB(()=>db.collection("users").doc(w.phone).update({
-  rate:(((w.rate||0)*(w.reviews||0))+rate)/((w.reviews||0)+1),
-  reviews:(w.reviews||0)+1}).catch(()=>{}));
- upd(id,{rated:true});alert("شكراً لتقييمك")}
-function render(){if(!me)return;
- let myUser=users.find(u=>u.phone==me.phone);
- if(myUser&&myUser.role==me.role)me={...me,...myUser};
- if(me.role=="client"){meCard.innerHTML=userCard(me);
-  let mine=reqs.filter(r=>r.clientPhone==me.phone);
-  myReq.innerHTML=mine.length?"<h3>طلباتي</h3>"+mine.map(r=>reqHTML(r,"client")).join(""):""}
- if(me.role=="tech"){techMe.innerHTML=userCard(me);
-  availBtn.textContent=me.avail===false?"غير متاح ○":"متاح ●";
-  let mine=reqs.filter(r=>r.job==me.job&&(!r.techPhone||r.techPhone==me.phone)
-   &&["جديد","مقبول","بدأ العمل"].includes(r.status));
-  techBox.innerHTML=mine.length?mine.map(r=>reqHTML(r,"tech")).join("")
-   :`<div class="card muted center">لا توجد طلبات جديدة</div>`;
-  walletBox.innerHTML=`<div class="wallet"><div>الرصيد المتاح</div>
-   <div style="font-size:44px;font-weight:900">${me.balance||0} جنيهاً</div>
-   <span class="badge">بعد عمولة 15%</span></div>`}
- if(me.role=="admin"){adminMe.innerHTML=userCard(me);
-  let pending=users.filter(u=>u.role=="tech"&&!u.ok);
-  adminBox.innerHTML=`
-  <div class="card line"><span>فنيون نشطون</span><b class="gold">${users.filter(u=>u.role=="tech"&&u.ok).length}</b></div>
-  <div class="card line"><span>كل الطلبات</span><b class="gold">${reqs.length}</b></div>
-  <h3>طلبات انضمام الفنيين</h3>`+
-  (pending.length?pending.map(w=>userCard(w)+`<div class="row">
-    <button class="btn" onclick="approveTech('${w.phone}')">موافقة وتفعيل</button>
-    <button class="btnRed" onclick="deleteTech('${w.phone}')">رفض</button></div>`).join("")
-   :`<div class="card muted center">لا توجد طلبات انضمام</div>`)+
-  `<h3>أحدث الطلبات</h3>`+reqs.slice(0,20).map(r=>reqHTML(r,"admin")).join("")}}
-if(me)goHome();render();
-</script></body></html>
+function openReq(){
+ var u=findUser(curTech);
+ document.getElementById("techCard").innerHTML=u?userCard(u):
+ '<div class="card center"><b class="gold">'+esc(curJob)+'</b><div class="muted">سيصل الطلب لأقرب فني متاح</div></div>';
+ go("request");
+}
+function sendRequest(){
+ var desc=document.getElementById("rDesc").value.trim();
+ if(!desc){alert("اكتب وصف العطل");return}
+ var data={clientName:me.name,clientPhone:me.phone,job:curJob,
+  techPhone:curTech,desc:desc,
+  area:document.getElementById("rArea").value||me.area,
+  status:"جديد",created:Date.now()};
+ whenDB(function(){
+  db.collection("requests").add(data).catch(function(e){
+   alert("إرسال الطلب فشل: "+e.message);
+  });
+ });
+ alert("تم إرسال الطلب");go("home");
+}
+function upd(id,data){
+ whenDB(function(){
+  db.collection("requests").doc(id).update(data).catch(function(){});
+ });
+}
+function reqCard(r,mode){
+ var html='<div class="card"><h3>'+esc(r.job)+' <span class="gold">'+esc(r.status)+'</span></h3>';
+ if(mode!="client")html+='<div>'+esc(r.clientName)+' - '+esc(r.area||"")+'</div>';
+ html+='<p>'+esc(r.desc)+'</p>';
+ if(mode=="tech"&&r.status=="جديد"){
+  html+='<button class="btn" onclick="acceptReq(\''+r.id+'\')">قبول الطلب</button>'+
+  '<button class="btn2" onclick="upd(\''+r.id+'\',{status:\'مرفوض\'})">رفض</button>';
+ }
+ if(mode=="tech"&&r.status=="مقبول"){
+  html+='<div class="line"><span>رقم العميل</span><b>'+esc(r.clientPhone)+'</b></div>'+
+  '<button class="btn" onclick="upd(\''+r.id+'\',{status:\'مكتمل\'})">تم إنهاء العمل</button>';
+ }
+ if(mode=="client"&&r.status=="جديد"){
+  html+='<button class="btn2" onclick="upd(\''+r.id+'\',{status:\'ملغي\'})">إلغاء الطلب</button>';
+ }
+ return html+"</div>";
+}
+function acceptReq(id){
+ upd(id,{status:"مقبول",techPhone:me.phone,techName:me.name});
+}
+function approveTech(phone){
+ whenDB(function(){
+  db.collection("users").doc(phone).update({ok:true}).catch(function(){});
+ });
+}
+function deleteTech(phone){
+ whenDB(function(){
+  db.collection("users").doc(phone).delete().catch(function(){});
+ });
+}
+function render(){
+ if(!me)return;
+ var mine=findUser(me.phone);
+ if(mine&&mine.role==me.role)me=mine;
+ var i,html="";
+ if(me.role=="client"){
+  document.getElementById("meCard").innerHTML=userCard(me);
+  for(i=0;i<reqs.length;i++)
+   if(reqs[i].clientPhone==me.phone)html+=reqCard(reqs[i],"client");
+  document.getElementById("myReq").innerHTML=html?"<h3>طلباتي</h3>"+html:"";
+ }
+ if(me.role=="tech"){
+  document.getElementById("techMe").innerHTML=userCard(me);
+  for(i=0;i<reqs.length;i++){
+   var r=reqs[i];
+   if(r.job==me.job&&(!r.techPhone||r.techPhone==me.phone)&&
+      (r.status=="جديد"||r.status=="مقبول"))
+    html+=reqCard(r,"tech");
+  }
+  document.getElementById("techBox").innerHTML=
+   html||'<div class="card center muted">لا توجد طلبات جديدة</div>';
+ }
+ if(me.role=="admin"){
+  document.getElementById("adminMe").innerHTML=userCard(me);
+  html="<h3>طلبات انضمام الفنيين</h3>";
+  var found=false;
+  for(i=0;i<users.length;i++){
+   var u=users[i];
+   if(u.role=="tech"&&!u.ok){
+    found=true;
+    html+=userCard(u)+
+    '<button class="btn" onclick="approveTech(\''+u.phone+'\')">موافقة وتفعيل</button>'+
+    '<button class="btn2" onclick="deleteTech(\''+u.phone+'\')">رفض</button>';
+   }
+  }
+  if(!found)html+='<div class="card center muted">لا توجد طلبات انضمام</div>';
+  html+="<h3>أحدث الطلبات</h3>";
+  for(i=0;i<reqs.length&&i<20;i++)html+=reqCard(reqs[i],"admin");
+  document.getElementById("adminBox").innerHTML=html;
+ }
+}
+buildCats();
+if(me)goHome();
+render();
+
+function loadScript(src,cb){
+ var s=document.createElement("script");
+ s.src=src;s.onload=cb;s.onerror=function(){};
+ document.body.appendChild(s);
+}
+loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",function(){
+ loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js",function(){
+  try{
+   firebase.initializeApp({
+    apiKey:"AIzaSyCkZYpAJ1yrg6suNRilrR-3umt4MWqW4MU",
+    authDomain:"alsanayie.firebaseapp.com",
+    projectId:"alsanayie",
+    storageBucket:"alsanayie.firebasestorage.app",
+    messagingSenderId:"386859628043",
+    appId:"1:386859628043:web:dc81082062575ab91ff90e"
+   });
+   db=firebase.firestore();
+   db.settings({experimentalForceLongPolling:true,useFetchStreams:false});
+   var i;
+   for(i=0;i<pending.length;i++)pending[i]();
+   pending=[];
+   db.collection("users").onSnapshot(function(s){
+    users=[];s.forEach(function(d){
+     var u=d.data();u.id=d.id;users.push(u);
+    });render();
+   },function(){});
+   db.collection("requests").orderBy("created","desc").onSnapshot(function(s){
+    reqs=[];s.forEach(function(d){
+     var r=d.data();r.id=d.id;reqs.push(r);
+    });render();
+   },function(){});
+  }catch(e){}
+ });
+});
+</script>
+</body></html>

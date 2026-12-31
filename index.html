@@ -1,272 +1,297 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الصنيعي</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:Cairo,Arial}
-body{margin:0;background:radial-gradient(circle at top,#2a1d05,#070605 55%);color:#f5e9d0}
-.wrap{max-width:520px;margin:auto;padding:14px 14px 95px}
-.logo{text-align:center;color:#e8b33d;font-size:30px;font-weight:900}
-.title{text-align:center;font-size:30px;font-weight:900;color:#fff}
-.sub{text-align:center;color:#cbb27a}
-.card{background:linear-gradient(160deg,#1c1710,#0d0b08);border:1px solid #8a6a25;border-radius:20px;padding:16px;margin:12px 0}
+body{margin:0;background:radial-gradient(650px 340px at 50% -60px,#5a430c,#070605 62%);color:#f7ecd2;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:18px 16px 40px}
+.logo{text-align:center;font-size:44px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#fff3c4,#e8b33d 55%,#9a6d10);-webkit-background-clip:text;color:transparent}
+.sub{text-align:center;color:#cbb27a;margin-bottom:18px}
+.title{text-align:center;font-size:31px;font-weight:900;color:#fff;margin:10px}
+.card{background:linear-gradient(165deg,#261e12,#0e0c09);border:1px solid #b08a34;border-radius:22px;padding:18px;margin:13px 0;box-shadow:inset 0 1px 0 #ffe9a844,0 12px 28px #000}
 .gold{color:#e8b33d}.muted{color:#cbb27a}.center{text-align:center}
-input,select,textarea{width:100%;padding:14px;margin:6px 0;background:#100e0a;color:#fff;border:1px solid #8a6a25;border-radius:14px;font-size:16px}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffd76a,#d99a16);color:#171106;font-size:19px;font-weight:900;margin:7px 0}
-.btn2{width:100%;padding:14px;border-radius:16px;background:#14110c;color:#fff;border:1px solid #8a6a25;font-weight:700;margin:6px 0}
+input,select,textarea{width:100%;padding:15px;margin:7px 0;background:#0c0a08;color:#fff;border:1px solid #7a5f22;border-radius:15px;font-size:16px}
+.btn{width:100%;padding:17px;border:none;border-radius:17px;background:linear-gradient(180deg,#fff0b8,#e8b33d 50%,#b57f0e);color:#1c1202;font-size:19px;font-weight:900;margin:8px 0;box-shadow:0 7px 20px #e8b33d55,inset 0 1px 0 #fff;cursor:pointer}
+.btn2{width:100%;padding:15px;border-radius:17px;background:linear-gradient(180deg,#241c11,#100e0a);color:#fff;border:1px solid #b08a34;font-size:17px;font-weight:800;margin:6px 0;cursor:pointer}
+.role{padding:28px;text-align:center;cursor:pointer}
+.ic{width:88px;height:88px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);box-shadow:0 0 36px #e8b33d77}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.cat{background:#14110c;border:1px solid #8a6a25;border-radius:16px;padding:13px 2px;text-align:center;font-weight:800;color:#fff}
-.cat span{display:block;font-size:30px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:linear-gradient(165deg,#261e12,#0e0c09);border:1px solid #b08a34;border-radius:18px;padding:14px 2px;text-align:center;font-weight:800;color:#fff;cursor:pointer;font-size:14px}
+.cat span{display:flex;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;align-items:center;justify-content:center;font-size:27px;background:radial-gradient(circle at 35% 28%,#54400f,#171208);border:1px solid #e8b33d}
 .screen{display:none}.screen.on{display:block}
-.offer{border-radius:20px;padding:20px;background:linear-gradient(135deg,#3a2a08,#14110c);border:1px solid #e8b33d}
-.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:11px 0}
-.radar{width:200px;height:200px;margin:22px auto;border-radius:50%;border:2px solid #e8b33d;position:relative;animation:p 1.6s infinite}
+.line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3a17;padding:12px 0}
+.offer{border-radius:22px;padding:20px;background:linear-gradient(135deg,#5a430c,#171208);border:1px solid #e8b33d}
+.radar{width:200px;height:200px;margin:24px auto;border-radius:50%;border:2px solid #e8b33d;position:relative;animation:p 1.6s infinite}
 .radar:before,.radar:after{content:"";position:absolute;inset:30px;border-radius:50%;border:1px solid #8a6a25}
 .radar:after{inset:62px}.radar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px}
-@keyframes p{50%{box-shadow:0 0 45px #e8b33d88}}
+@keyframes p{50%{box-shadow:0 0 52px #e8b33daa}}
 .step{display:flex;gap:12px;align-items:center;padding:10px 0}
 .dot{width:38px;height:38px;border-radius:50%;border:2px solid #8a6a25;display:flex;align-items:center;justify-content:center;flex:none}
-.done .dot{background:#e8b33d;color:#000;font-weight:900}
-.map{height:230px;border-radius:20px;border:1px solid #8a6a25;background:
-linear-gradient(#e8b33d22 1px,transparent 1px),linear-gradient(90deg,#e8b33d22 1px,transparent 1px),#17130c;
-background-size:42px 42px;position:relative;overflow:hidden}
-.pin{position:absolute;font-size:38px}.route{position:absolute;inset:55px 70px;border:3px dashed #e8b33d;border-radius:50%}
-.timer{text-align:center;font-size:48px;font-weight:900;color:#e8b33d;direction:ltr}
-.bar{height:6px;background:#33270f;border-radius:9px}.bar i{display:block;height:100%;background:#e8b33d}
-.price{font-size:44px;font-weight:900;color:#e8b33d}
-.stars{font-size:46px;text-align:center;letter-spacing:6px;color:#5a4718;cursor:pointer}
-.stars .on{color:#ffc93d}
-.wallet{background:linear-gradient(135deg,#ffe08a,#c98a0d);color:#241a05;border-radius:22px;padding:20px}
+.done .dot{background:linear-gradient(180deg,#fff0b8,#d99a16);color:#000;font-weight:900;border:none}
+.timer{text-align:center;font-size:50px;font-weight:900;color:#e8b33d;direction:ltr}
+.bar{height:7px;background:#33270f;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b57f0e,#ffe9a8)}
+.price{font-size:46px;font-weight:900;color:#e8b33d}
+.stars{font-size:48px;text-align:center;letter-spacing:6px;color:#5a4718;cursor:pointer}
+.stars .on{color:#ffc93d;text-shadow:0 0 16px #e8b33d}
+.wallet{background:linear-gradient(135deg,#fff0b8,#e8b33d 55%,#a9760c);color:#241a05;border-radius:24px;padding:22px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#14110c;border:1px solid #8a6a25;border-radius:16px;padding:15px;text-align:center}
-.stat b{font-size:28px;color:#e8b33d;display:block}
-nav{position:fixed;bottom:0;right:0;left:0;max-width:520px;margin:auto;background:#0d0b08;border-top:1px solid #8a6a25;display:flex;z-index:9}
-nav button{flex:1;background:none;border:none;color:#cbb27a;padding:10px 2px;font-weight:800;font-size:13px}
-nav button.on{color:#e8b33d}
-.badge{background:#e8b33d;color:#000;border-radius:20px;padding:2px 12px;font-weight:900}
-.green{color:#3ddc84}.red{color:#ff5a5a}
-img.prev{width:100%;border-radius:14px;margin-top:8px}
-</style></head>
-<body><div class="wrap">
-<div class="logo">الصنيعي 🛠️</div>
+.stat{background:linear-gradient(165deg,#261e12,#0e0c09);border:1px solid #b08a34;border-radius:18px;padding:16px;text-align:center}
+.stat b{font-size:30px;color:#e8b33d;display:block}
+.badge{background:linear-gradient(180deg,#fff0b8,#d99a16);color:#1c1202;border-radius:20px;padding:3px 13px;font-weight:900}
+.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:radial-gradient(circle at 35% 28%,#fff3c4,#e8b33d 55%,#8a630c);flex:none}
+.green{color:#3ddc84}.red{color:#ff5a5a}img.prev{width:100%;border-radius:14px}
+</style></head><body><div class="wrap">
+<div class="logo" onclick="logoTap()">الصنيعي</div>
+<div class="sub">خدمات منزلية موثوقة • سعر ثابت بعد المعاينة</div>
 
-<section id="home" class="screen on">
-<div class="line"><span>📍 موقعك الحالي<br><b id="loc">لم يتم التحديد</b></span>
-<button class="btn2" style="width:auto" onclick="getLoc()">تحديد موقعي</button></div>
-<input id="search" placeholder="🔍 ابحث عن خدمة أو فني..." oninput="showWorkers()">
-<div class="offer"><span class="badge">عرض اليوم</span>
-<h2>خصم 20% على أول طلب</h2><p class="muted">استخدم كود: <b class="gold">أول_طلب</b></p>
-<button class="btn" onclick="go('request',1)">اطلب الآن</button></div>
-<div class="line"><b>خدماتنا</b><span class="gold">عرض الكل</span></div>
-<div class="cats" id="cats"></div>
-<div class="card"><h3>👷 تسجيل فني جديد</h3>
-<input id="wName" placeholder="الاسم الحقيقي"><select id="wJob"></select>
-<input id="wArea" placeholder="المنطقة"><input id="wExp" placeholder="سنين الخبرة" type="number">
-<input id="wPhone" placeholder="رقم الموبايل" type="tel">
-<button class="btn" onclick="addWorker()">تسجيل كفني</button></div>
-<h3>⭐ أفضل الفنيين</h3><div id="workers"></div>
-</section>
+<section id="role" class="screen on"><div class="title">اختر نوع الحساب</div>
+<div class="card role" onclick="go('clientReg')"><div class="ic">👤</div><h2>أنا عميل</h2><div class="muted">أحتاج إلى فني لإصلاح عطل</div></div>
+<div class="card role" onclick="go('techReg')"><div class="ic">🛠️</div><h2>أنا صنيعي</h2><div class="muted">أريد استقبال طلبات العمل</div></div></section>
 
-<section id="request" class="screen"><div class="title">طلب خدمة</div>
-<p class="sub">املأ البيانات وسيصلك أقرب فني</p>
-<div class="card">
-<label>👤 الاسم</label><input id="cName" placeholder="اكتب اسمك">
-<label>📱 رقم الموبايل</label><input id="rPhone" placeholder="01xxxxxxxxx" type="tel">
-<label>🛠️ نوع الخدمة</label><select id="rJob"></select>
-<label>📄 وصف العطل</label><textarea id="rDesc" placeholder="اكتب وصفًا مختصرًا للعطل..."></textarea>
-<label>📷 صور العطل (اختياري)</label>
-<input type="file" accept="image/*" onchange="preview(this)"><img class="prev" id="prev">
-<label>📍 العنوان</label><input id="rArea" placeholder="المحافظة، الحي، الشارع">
-<button class="btn2" onclick="getLoc()">📍 تحديد موقعي على الخريطة</button>
-<div class="row"><div><label>📅 التاريخ</label><input id="rDate" type="date"></div>
-<div><label>🕐 الوقت</label><input id="rTime" type="time"></div></div>
-<div class="card center">💰 رسوم المعاينة <b class="gold" style="font-size:26px">100 جنيهاً</b><br>
-<span class="muted">تُدفع عند وصول الفني، وتُخصم من السعر النهائي عند التنفيذ</span></div>
-<button class="btn" onclick="sendRequest()">تأكيد الطلب ✔</button>
-<p class="muted center">🛡️ فنيون موثّقون • ضمان على الشغل</p></div>
-</section>
+<section id="clientReg" class="screen"><div class="title">بيانات العميل</div><div class="card">
+<label>الاسم بالكامل</label><input id="uName">
+<label>رقم الهاتف</label><input id="uPhone" type="tel" placeholder="01xxxxxxxxx">
+<label>المحافظة والمنطقة</label><input id="uArea">
+<button class="btn" onclick="regClient()">تسجيل الدخول</button>
+<button class="btn2" onclick="go('role')">رجوع</button></div></section>
+
+<section id="techReg" class="screen"><div class="title">طلب انضمام صنيعي</div><div class="card">
+<label>الاسم بالكامل</label><input id="wName">
+<label>رقم الهاتف</label><input id="wPhone" type="tel" placeholder="01xxxxxxxxx">
+<label>المهنة</label><select id="wJob"></select>
+<label>مناطق العمل</label><input id="wArea">
+<label>سنوات الخبرة</label><input id="wExp" type="number">
+<label>صورة بطاقة الهوية للتوثيق</label><input type="file" accept="image/*">
+<button class="btn" onclick="regTech()">إرسال طلب الانضمام</button>
+<button class="btn2" onclick="go('role')">رجوع</button>
+<p class="muted center">لن يظهر حسابك للعملاء إلا بعد موافقة الإدارة</p></div></section>
+
+<section id="home" class="screen">
+<div class="offer"><span class="badge">عرض اليوم</span><h2>خصم 20% على أول طلب</h2>
+<div class="muted">اختر الخدمة وسنصلك بأقرب صنيعي موثّق</div></div>
+<h3>اختر الخدمة</h3><div class="cats" id="cats"></div>
+<button class="btn2" onclick="checkOrder()">متابعة طلبي الحالي</button>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
+
+<section id="list" class="screen"><div class="title" id="listTitle"></div><div id="listBox"></div>
+<button class="btn" onclick="curTech='';openReq()">طلب أقرب فني متاح</button>
+<button class="btn2" onclick="go('home')">رجوع إلى الخدمات</button></section>
+
+<section id="request" class="screen"><div class="title">طلب خدمة</div><div class="card">
+<div class="line"><span>الخدمة</span><b class="gold" id="reqJobName"></b></div>
+<div class="line"><span>الصنيعي</span><b id="reqTechName"></b></div>
+<label>وصف العطل</label><textarea id="rDesc"></textarea>
+<label>صور العطل (اختياري)</label><input type="file" accept="image/*" onchange="prev.src=URL.createObjectURL(this.files[0])"><img class="prev" id="prev">
+<label>العنوان بالتفصيل</label><input id="rArea">
+<div class="row"><div><label>التاريخ</label><input id="rDate" type="date"></div>
+<div><label>الوقت</label><input id="rTime" type="time"></div></div>
+<label>طريقة الدفع</label><select id="rPay"><option>نقداً</option><option>إلكتروني</option></select>
+<label>ملاحظات إضافية</label><input id="rNote">
+<div class="card center">رسوم المعاينة <b class="gold" style="font-size:28px">100 جنيهاً</b><br>
+<span class="muted">تُدفع عند وصول الفني وتُخصم من السعر النهائي</span></div>
+<button class="btn" onclick="reviewReq()">مراجعة الطلب</button>
+<button class="btn2" onclick="go('list')">رجوع</button></div></section>
+
+<section id="review" class="screen"><div class="title">مراجعة الطلب</div><div id="reviewBox"></div>
+<button class="btn" onclick="sendRequest()">تأكيد وإرسال الطلب</button>
+<button class="btn2" onclick="go('request')">تعديل</button></section>
 
 <section id="wait" class="screen"><div class="title">جارٍ البحث عن فني</div>
-<div class="radar"><b>🛠️</b></div>
-<p class="center">يتم إرسال طلبك إلى أقرب الفنيين...</p>
-<div class="card" id="waitSteps"></div>
-<button class="btn2" onclick="cancelReq()">✖ إلغاء الطلب</button>
-<p class="muted center">سيتم إشعارك فور قبول فني لطلبك 🔔</p>
-</section>
+<div class="radar"><b>🛠️</b></div><div class="card" id="waitSteps"></div>
+<button class="btn" onclick="checkOrder()">تحديث حالة الطلب</button>
+<button class="btn2" onclick="cancelReq()">إلغاء الطلب</button></section>
 
 <section id="track" class="screen"><div class="title">تتبع الطلب</div><div id="trackBox"></div></section>
 
 <section id="approve" class="screen"><div class="title">الموافقة على السعر</div>
-<p class="sub">عاين الفني العطل، راجع تفاصيل العمل والسعر قبل أن تبدأ 🛡️</p><div id="approveBox"></div></section>
+<p class="sub">عاين الفني العطل، راجع تفاصيل العمل والسعر قبل أن تبدأ</p><div id="approveBox"></div></section>
 
-<section id="done" class="screen">
-<div class="center" style="font-size:76px">✔️</div>
-<div class="title">اكتمل <span class="gold">العمل</span></div>
-<p class="sub">تم الانتهاء من تقديم الخدمة بنجاح<br>نتمنى أن تكون راضيًا عن الخدمة</p>
-<div id="doneBox"></div>
-<div class="card"><h3 class="center">قيّم تجربتك</h3>
-<p class="muted center">رأيك يهمنا ويساعدنا على تقديم خدمة أفضل</p>
-<div class="stars" id="stars"></div>
-<div class="row muted"><span>ممتاز</span><span style="text-align:left">ضعيف</span></div>
-<textarea id="review" placeholder="اكتب رأيك... ✏️"></textarea></div>
-<button class="btn" onclick="sendRate()">تأكيد وإرسال التقييم ➤</button>
-<p class="muted center">♡ شكرًا لاستخدامك تطبيق الصنيعي</p>
-</section>
+<section id="done" class="screen"><div class="center" style="font-size:76px">✔️</div>
+<div class="title">اكتمل <span class="gold">العمل</span></div><div id="doneBox"></div>
+<div class="card"><h3 class="center">قيّم تجربتك</h3><div class="stars" id="stars"></div>
+<textarea id="revTxt" placeholder="اكتب رأيك..."></textarea></div>
+<button class="btn" onclick="sendRate()">إرسال التقييم</button>
+<button class="btn2" onclick="complaint()">تقديم شكوى (خلال 48 ساعة)</button></section>
 
-<section id="tech" class="screen"><div class="title">طلب جديد</div>
-<div class="card center"><div class="muted">ينتهي القبول خلال 🕐</div>
+<section id="techHome" class="screen"><div class="title">طلب جديد</div>
+<div class="card line"><span>متاح لاستقبال الطلبات</span>
+<button class="btn2" style="width:auto" id="availBtn" onclick="toggleAvail()">متاح ●</button></div>
+<div class="card center"><div class="muted">ينتهي القبول خلال</div>
 <div class="timer" id="timer">02:00</div><div class="bar"><i id="bar" style="width:100%"></i></div></div>
-<div id="techBox"></div><p class="muted center">🔔 سيصلك إشعار عند وصول طلبات جديدة</p>
-</section>
+<div id="techBox"></div>
+<button class="btn2" onclick="go('wallet');showWallet()">محفظتي</button>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 
-<section id="wallet" class="screen"><div class="title">محفظتي</div><div id="walletBox"></div></section>
-<section id="admin" class="screen"><div class="title">لوحة الإدارة</div>
-<p class="sub">نظرة شاملة على أداء التطبيق اليوم</p><div id="adminBox"></div></section>
+<section id="wallet" class="screen"><div class="title">محفظتي</div><div id="walletBox"></div>
+<button class="btn2" onclick="go('techHome');showTech()">رجوع إلى الطلبات</button></section>
+
+<section id="admin" class="screen"><div class="title">لوحة الإدارة</div><div id="adminBox"></div>
+<button class="btn2" onclick="logout()">تسجيل الخروج</button></section>
 </div>
 
-<nav>
-<button class="on" onclick="go('home',0)">🏠<br>الرئيسية</button>
-<button onclick="go('request',1)">📋<br>اطلب</button>
-<button onclick="go('tech',2);showTech()">🔔<br>طلبات الفني</button>
-<button onclick="go('wallet',3);showWallet()">👛<br>محفظتي</button>
-<button onclick="go('admin',4);showAdmin()">📊<br>الإدارة</button>
-</nav>
-
 <script>
-const jobs=[['سباكة','🚰'],['كهرباء','💡'],['نجارة','🪚'],['نقاشة','🎨'],['تكييف','❄️'],['حدادة','🔩'],['سيراميك','🧱'],['أجهزة منزلية','🔌']];
-let workers=JSON.parse(localStorage.getItem('w')||'[]'),
-req=JSON.parse(localStorage.getItem('r')||'null'),
-quote=JSON.parse(localStorage.getItem('q')||'null'),
-tx=JSON.parse(localStorage.getItem('tx')||'[]'),rate=5;
-cats.innerHTML=jobs.map(j=>`<div class="cat" onclick="pick('${j[0]}')"><span>${j[1]}</span>${j[0]}</div>`).join('');
-wJob.innerHTML=rJob.innerHTML=jobs.map(j=>`<option>${j[0]}</option>`).join('');
+const jobs=[['سباكة','🚰'],['كهرباء','💡'],['نجارة','🪚'],['نقاشة','🎨'],['سيراميك','🧱'],['محارة','🧱'],['جبس بورد','🏠'],['رخام وجرانيت','🪨'],['ألوميتال','🪟'],['زجاج ومرايات','🪞'],['حدادة','🔩'],['تكييف','❄️'],['غسالات','🌀'],['ثلاجات','🧊'],['سخانات','🔥'],['أجهزة منزلية','🔌'],['دش وستالايت','📡'],['كاميرات مراقبة','📷'],['تنجيد وأثاث','🛋️'],['نقل عفش','🚚'],['تنظيف منازل','🧹'],['مكافحة حشرات','🐜'],['عزل أسطح','🏗️'],['أخرى','🛠️']];
+let db=k=>JSON.parse(localStorage.getItem(k)||'[]');
+let workers=db('w'),tx=db('tx'),staff=db('staff'),complaints=db('comp'),withdraws=db('wd');
+let req=JSON.parse(localStorage.getItem('r')||'null'),quote=JSON.parse(localStorage.getItem('q')||'null');
+let me=null,curJob='',curTech='',rate=5,taps=0,avail=true;
+cats.innerHTML=jobs.map(j=>`<div class="cat" onclick="openJob('${j[0]}')"><span>${j[1]}</span>${j[0]}</div>`).join('');
+wJob.innerHTML=jobs.map(j=>`<option>${j[0]}</option>`).join('');
 stars.innerHTML=[1,2,3,4,5].map(i=>`<span onclick="rate=${i};paint()">★</span>`).join('');
 function paint(){[...stars.children].forEach((s,i)=>s.className=i<rate?'on':'')}paint();
-function save(){localStorage.setItem('w',JSON.stringify(workers));localStorage.setItem('r',JSON.stringify(req));
-localStorage.setItem('q',JSON.stringify(quote));localStorage.setItem('tx',JSON.stringify(tx))}
-function go(id,n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
-document.getElementById(id).classList.add('on');
-document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==n));window.scrollTo(0,0)}
-function pick(j){rJob.value=j;go('request',1)}
-function getLoc(){navigator.geolocation?.getCurrentPosition(p=>{
-loc.textContent=p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4);
-rArea.value=loc.textContent;alert('تم تحديد موقعك 📍')},()=>alert('فعّل الموقع من المتصفح'))}
-function preview(i){if(i.files[0])prev.src=URL.createObjectURL(i.files[0])}
-function addWorker(){if(!wName.value||!/^01[0-9]{9}$/.test(wPhone.value))return alert('اكتب الاسم ورقمًا صحيحًا');
-workers.unshift({name:wName.value,job:wJob.value,area:wArea.value,exp:wExp.value,phone:wPhone.value,ok:false});
-save();showWorkers();alert('تم إرسال طلب انضمامك، بانتظار موافقة الإدارة ✅')}
-function showWorkers(){let q=(search.value||'');
-workersEl=document.getElementById('workers');
-let list=workers.filter(w=>w.ok&&(w.name+w.job+w.area).includes(q));
-workersEl.innerHTML=list.length?list.map(w=>`<div class="card"><span class="badge">${w.job}</span>
-<h3>${w.name} ✔️</h3><div class="muted">📍 ${w.area} • خبرة ${w.exp||0} سنين</div>
-<div class="row"><a href="tel:${w.phone}"><button class="btn">📞 اتصال</button></a>
-<a href="https://wa.me/2${w.phone}"><button class="btn2">واتساب</button></a></div></div>`).join('')
-:'<div class="card muted center">لا يوجد فنيون معتمدون بعد</div>'}
-function sendRequest(){if(!cName.value||!rDesc.value||!/^01[0-9]{9}$/.test(rPhone.value))
-return alert('اكتب الاسم ووصف العطل ورقمًا صحيحًا');
-req={id:Math.floor(1000+Math.random()*9000),name:cName.value,job:rJob.value,desc:rDesc.value,
-area:rArea.value,phone:rPhone.value,date:rDate.value,time:rTime.value,status:'جديد',
-timeNow:new Date().toLocaleTimeString('ar-EG')};quote=null;save();
+function save(){[['w',workers],['tx',tx],['staff',staff],['comp',complaints],['wd',withdraws],['r',req],['q',quote]]
+.forEach(x=>localStorage.setItem(x[0],JSON.stringify(x[1])))}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function logoTap(){if(++taps>=5){taps=0;if(prompt('كلمة سر الإدارة')=='1234'){go('admin');showAdmin()}else alert('كلمة السر غير صحيحة')}}
+function logout(){me=null;go('role')}
+function regClient(){if(!uName.value||!/^01[0-9]{9}$/.test(uPhone.value))return alert('يرجى إدخال الاسم ورقم هاتف صحيح');
+me={name:uName.value,phone:uPhone.value,area:uArea.value};go('home')}
+function regTech(){if(!wName.value||!/^01[0-9]{9}$/.test(wPhone.value))return alert('يرجى إدخال الاسم ورقم هاتف صحيح');
+if(!workers.find(w=>w.phone==wPhone.value))workers.unshift({name:wName.value,phone:wPhone.value,job:wJob.value,area:wArea.value,exp:wExp.value,ok:false,rate:0,reviews:0});
+save();me={name:wName.value,phone:wPhone.value};go('techHome');showTech();
+alert('تم تسجيل طلب الانضمام، وسيظهر حسابك للعملاء بعد موافقة الإدارة')}
+function toggleAvail(){avail=!avail;availBtn.textContent=avail?'متاح ●':'غير متاح ○'}
+function openJob(j){curJob=j;listTitle.textContent='الفنيون المتاحون: '+j;
+let list=workers.filter(w=>w.ok&&w.job==j);
+listBox.innerHTML=list.length?list.map(w=>`<div class="card"><div class="row" style="align-items:center">
+<div class="avatar">🛠️</div><div><h3 style="margin:0">${w.name} ✔️</h3>
+<div class="gold">${w.rate?'★'.repeat(Math.round(w.rate))+' ('+w.reviews+' تقييم)':'بدون تقييم بعد'}</div>
+<div class="muted">${w.area} • خبرة ${w.exp||0} سنوات</div><span class="green">● متاح الآن</span></div></div>
+<button class="btn" onclick="curTech='${w.name}';openReq()">طلب ${w.name}</button></div>`).join('')
+:'<div class="card muted center">لا يوجد فنيون معتمدون في '+j+' بعد</div>';go('list')}
+function openReq(){reqJobName.textContent=curJob;reqTechName.textContent=curTech||'أقرب فني متاح';go('request')}
+function reviewReq(){if(!rDesc.value)return alert('يرجى كتابة وصف العطل');
+reviewBox.innerHTML=`<div class="card">
+<div class="line"><span>الخدمة</span><b>${curJob}</b></div>
+<div class="line"><span>الصنيعي</span><b>${curTech||'أقرب فني متاح'}</b></div>
+<div class="line"><span>العطل</span><b>${rDesc.value}</b></div>
+<div class="line"><span>العنوان</span><b>${rArea.value||me.area}</b></div>
+<div class="line"><span>الموعد</span><b>${rDate.value||'اليوم'} ${rTime.value}</b></div>
+<div class="line"><span>الدفع</span><b>${rPay.value}</b></div>
+<div class="line"><span>رسوم المعاينة</span><b class="gold">100 جنيهاً</b></div></div>`;go('review')}
+function sendRequest(){req={id:Math.floor(1000+Math.random()*9000),name:me.name,phone:me.phone,job:curJob,
+tech:curTech,desc:rDesc.value,area:rArea.value||me.area,pay:rPay.value,status:'جديد',
+time:new Date().toLocaleTimeString('ar-EG'),track:false,techDone:false,clientDone:false};
+quote=null;save();
 waitSteps.innerHTML=['تم إرسال الطلب','جارٍ البحث عن أقرب فني','في انتظار قبول الفني']
 .map((s,i)=>`<div class="step ${i<2?'done':''}"><div class="dot">${i<2?'✔':i+1}</div>${s}</div>`).join('')
-+`<div class="line"><span>رقم الطلب</span><b class="gold">#${req.id}</b></div>`;
-go('wait',1)}
-function cancelReq(){if(confirm('إلغاء الطلب؟')){req=null;save();go('home',0)}}
++`<div class="line"><span>رقم الطلب</span><b class="gold">#${req.id}</b></div>`;go('wait')}
+function cancelReq(){let why=prompt('ما سبب الإلغاء؟');if(why==null)return;
+req.status='ملغي: '+why;save();alert('تم إلغاء الطلب، وستراجع الإدارة الحالة');go('home')}
+function checkOrder(){if(!req)return alert('لا يوجد طلب حالي');
+if(req.status=='مكتمل')return showDone();
+if(quote&&req.status=='مقبول'){go('approve');showApprove()}
+else if(req.status=='جديد')go('wait');else showTrack()}
 let sec=120,int=null;
 function startTimer(){clearInterval(int);sec=120;
 int=setInterval(()=>{sec--;timer.textContent='0'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
-bar.style.width=sec/120*100+'%';if(sec<=0)clearInterval(int)},1000)}
+bar.style.width=sec/120*100+'%';if(sec<=0){clearInterval(int);alert('انتهت مهلة القبول، وهي 120 ثانية')}},1000)}
 function showTech(){if(req&&req.status=='جديد')startTimer();
-techBox.innerHTML=!req?'<div class="card muted center">لا توجد طلبات جديدة</div>':`
-<div class="card"><h2>🛠️ ${req.job}</h2><div class="gold">طلب #${req.id} • الآن</div>
-<h3>📄 وصف العطل</h3><p>${req.desc}</p>
-<div class="line"><span>📍 العنوان</span><b>${req.area}</b></div>
-<div class="line"><span>👛 رسوم المعاينة</span><b class="gold">100 جنيه<br><small>تُدفع عند الوصول</small></b></div>
-<div class="line"><span>🕐 وقت الطلب</span><b>${req.timeNow}</b></div>
-<p class="muted">العميل: ${req.name} • ${req.phone}</p>
-${req.status=='جديد'?`<div class="row"><button class="btn" onclick="accept()">✔ قبول الطلب</button>
-<button class="btn2" onclick="reject()">✖ رفض</button></div>
-<p class="muted center">سيتم إرسال العنوان والتفاصيل عند القبول</p>`:''}
-${req.status=='مقبول'?`<button class="btn2" onclick="showTrack()">عرض التتبع</button>
-<h3>تفاصيل العمل والسعر</h3><input id="q1" placeholder="بند 1"><input id="p1" type="number" placeholder="سعره">
-<input id="q2" placeholder="بند 2"><input id="p2" type="number" placeholder="سعره">
-<button class="btn" onclick="sendQuote()">إرسال السعر للعميل</button>`:''}
-${req.status=='بدأ العمل'?'<button class="btn" onclick="finish()">إنهاء العمل ✔</button>':''}
+techBox.innerHTML=!req||req.status.startsWith('ملغي')?'<div class="card muted center">لا توجد طلبات جديدة</div>':`
+<div class="card"><h2>${req.job}</h2><div class="gold">طلب #${req.id} • الآن</div>
+<h3>وصف العطل</h3><p>${req.desc}</p>
+<div class="line"><span>المنطقة</span><b>${req.area}</b></div>
+<div class="line"><span>رسوم المعاينة</span><b class="gold">100 جنيهاً</b></div>
+<div class="line"><span>الدفع</span><b>${req.pay}</b></div>
+${req.status=='جديد'?`<p class="muted">ستظهر بيانات العميل بعد قبول الطلب</p>
+<div class="row"><button class="btn" onclick="accept()">قبول الطلب</button>
+<button class="btn2" onclick="if(confirm('هل تريد رفض الطلب؟')){req=null;save();showTech()}">رفض</button></div>`
+:`<p>العميل: ${req.name} • ${req.phone}</p>
+<div class="row"><a href="tel:${req.phone}"><button class="btn2">اتصال</button></a>
+<a href="https://wa.me/2${req.phone}"><button class="btn2">محادثة</button></a></div>`}
+${req.status=='مقبول'?`<button class="btn2" onclick="req.track=!req.track;save();showTech()">${req.track?'إيقاف مشاركة موقعي':'مشاركة موقعي للتتبع'}</button>
+<h3>تفاصيل العمل والسعر</h3>
+<input id="q1" placeholder="البند الأول"><input id="p1" type="number" placeholder="السعر">
+<input id="q2" placeholder="البند الثاني"><input id="p2" type="number" placeholder="السعر">
+<button class="btn" onclick="sendQuote()">إرسال السعر إلى العميل</button>`:''}
+${req.status=='بدأ العمل'&&!req.techDone?'<button class="btn" onclick="techFinish()">تأكيد انتهاء العمل</button>':''}
+${req.techDone&&!req.clientDone?'<p class="muted center">في انتظار تأكيد العميل لاستلام الخدمة</p>':''}
 </div>`}
-function accept(){req.status='مقبول';save();clearInterval(int);showTech();showTrack()}
-function reject(){if(confirm('رفض الطلب؟')){req=null;save();showTech()}}
-function showTrack(){go('track',1);
+function accept(){req.status='مقبول';save();clearInterval(int);showTech()}
+function sendQuote(){let a=+p1.value||0,b=+p2.value||0;
+if(!q1.value||!a)return alert('يرجى كتابة بند واحد على الأقل وسعره');
+quote={items:[[q1.value,a],[q2.value,b]].filter(x=>x[0]&&x[1]),total:a+b};save();alert('تم إرسال السعر إلى العميل')}
+function showTrack(){go('track');
 let steps=['تم قبول الطلب','الفني في الطريق إليك','وصل الفني','جارٍ المعاينة','جارٍ التنفيذ','اكتمل العمل'];
 let cur=req.status=='بدأ العمل'?4:1;
-trackBox.innerHTML=`<div class="map"><div class="route"></div>
-<span class="pin" style="top:25px;right:35px">📍</span>
-<span class="pin" style="bottom:25px;left:35px">🛠️</span></div>
-<div class="card"><h3>طلب #${req.id} • ${req.job}</h3>
+trackBox.innerHTML=`<div class="card"><h3>طلب #${req.id} • ${req.job}</h3>
+${req.track?'<p class="green center">● تتم مشاركة موقع الفني معك الآن</p>':'<p class="muted center">لم يفعّل الفني مشاركة الموقع بعد</p>'}
 ${steps.map((s,i)=>`<div class="step ${i<=cur?'done':''}"><div class="dot">${i<=cur?'✔':i+1}</div>${s}</div>`).join('')}
-<div class="line"><span>💰 رسوم المعاينة</span><b class="gold">100 جنيهاً</b></div>
-<div class="row"><a href="tel:${req.phone}"><button class="btn">📞 اتصال</button></a>
-<a href="https://wa.me/2${req.phone}"><button class="btn2">💬 محادثة</button></a></div></div>`}
-function sendQuote(){let a=+p1.value||0,b=+p2.value||0;
-if(!q1.value||!a)return alert('اكتب بندًا وسعره');
-quote={items:[[q1.value,a],[q2.value,b]].filter(x=>x[0]&&x[1]),total:a+b};save();go('approve',1);showApprove()}
+${req.techDone&&!req.clientDone?'<button class="btn" onclick="clientFinish()">أؤكد استلام الخدمة</button>':''}
+<button class="btn2" onclick="checkOrder()">تحديث</button></div>`}
 function showApprove(){approveBox.innerHTML=!quote?'<div class="card muted center">لم يرسل الفني السعر بعد</div>':`
-<div class="card"><h3>🛡️ تمت المعاينة</h3><div class="muted">تم فحص العطل</div></div>
-<div class="card"><h3>🛠️ تفاصيل العمل</h3>
+<div class="card"><h3>تمت المعاينة</h3><div class="muted">تم فحص العطل</div></div>
+<div class="card"><h3>تفاصيل العمل</h3>
 ${quote.items.map(i=>`<div class="line"><span>${i[0]}</span><b class="gold">${i[1]} جنيهاً</b></div>`).join('')}
 <div class="line"><span>قطع غيار أصلية</span><span class="gold">✔ مشمولة</span></div></div>
 <div class="card"><div class="muted">السعر النهائي</div><div class="price">${quote.total} جنيهاً</div>
-<div>💰 شاملاً رسوم المعاينة 100 جنيهاً ✔</div></div>
-<p class="center">✅ 🔒 السعر ثابت ولن يتغيّر بعد الموافقة</p>
-<button class="btn" onclick="req.status='بدأ العمل';save();showTrack()">✔ موافق، ابدأ العمل</button>
-<button class="btn2" onclick="alert('تم رفض السعر')">✖ غير موافق</button>
-<p class="muted center">🔔 سيتم إشعارك فور بدء التنفيذ</p>`}
-function finish(){req.status='مكتمل';let c=Math.round(quote.total*.15);
-tx.unshift({t:'طلب مكتمل #'+req.id,v:quote.total-c},{t:'عمولة المنصة 15%',v:-c});save();
-doneBox.innerHTML=`<div class="card"><div class="line"><span>🛡️ ضمان على الشغل</span><b>${req.job}</b></div>
-<div class="line"><span>💵 طريقة الدفع: نقدًا</span><b class="gold">الإجمالي ${quote.total} جنيهاً</b></div></div>`;go('done',1)}
-function sendRate(){alert('شكرًا لتقييمك '+rate+' نجوم ⭐');go('home',0)}
-function showWallet(){let bal=tx.reduce((s,x)=>s+x.v,0),
-earn=tx.filter(x=>x.v>0).reduce((s,x)=>s+x.v,0),
-comm=-tx.filter(x=>x.t.includes('عمولة')).reduce((s,x)=>s+x.v,0),
-wd=-tx.filter(x=>x.t.includes('سحب')).reduce((s,x)=>s+x.v,0);
-walletBox.innerHTML=`<div class="wallet"><div>👛 الرصيد المتاح</div>
-<div style="font-size:44px;font-weight:900">${bal} جنيهاً</div><span class="badge">قابل للسحب 👁</span>
-<div class="line"><span>إجمالي الأرباح<br><b>${earn} جنيه</b></span>
-<span>عمولات مدفوعة<br><b>${comm} جنيه</b></span></div></div>
-<div class="row"><div class="card center">⬇️ إجمالي عمليات السحب<br><b class="gold">${wd} جنيه</b></div>
-<div class="card center">🕐 آخر سحب<br><b class="gold">${wd?'تم':'لا يوجد'}</b></div></div>
-<h3>سجل العمليات</h3>
-${tx.length?tx.map(x=>`<div class="card line"><span>${x.t}</span><b class="${x.v>0?'green':'red'}">${x.v>0?'+':''}${x.v} جنيه</b></div>`).join('')
+<div>شاملاً رسوم المعاينة 100 جنيهاً ✔</div></div>
+<p class="center">السعر ثابت ولن يتغيّر بعد الموافقة</p>
+<button class="btn" onclick="req.status='بدأ العمل';save();showTrack()">موافق، ابدأ العمل</button>
+<button class="btn2" onclick="alert('تم رفض السعر')">غير موافق</button>`}
+function techFinish(){req.techDone=true;save();showTech();alert('في انتظار تأكيد العميل')}
+function clientFinish(){req.clientDone=true;req.status='مكتمل';req.track=false;
+let c=Math.round(quote.total*.15);
+tx.unshift({t:'طلب مكتمل #'+req.id,v:quote.total-c},{t:'عمولة المنصة 15%',v:-c});save();showDone()}
+function showDone(){doneBox.innerHTML=`<div class="card">
+<div class="line"><span>طريقة الدفع</span><b>${req.pay}</b></div>
+<div class="line"><span>الإجمالي</span><b class="gold">${quote?quote.total:0} جنيهاً</b></div>
+<div class="muted">ضمان على العمل • تقديم الشكوى خلال 48 ساعة</div></div>`;go('done')}
+function sendRate(){let w=workers.find(x=>x.name==req.tech);
+if(w){w.rate=((w.rate*w.reviews)+rate)/(w.reviews+1);w.reviews++;save()}
+alert('شكراً لتقييمك، '+rate+' نجوم ⭐');go('home')}
+function complaint(){let t=prompt('اكتب الشكوى');if(!t)return;
+complaints.unshift({id:Math.floor(10000+Math.random()*90000),order:req.id,txt:t,status:'جديدة'});save();
+alert('تم تسجيل الشكوى، ورقمها المرجعي '+complaints[0].id)}
+function showWallet(){let bal=tx.reduce((s,x)=>s+x.v,0);
+walletBox.innerHTML=`<div class="wallet"><div>الرصيد المتاح</div>
+<div style="font-size:44px;font-weight:900">${bal} جنيهاً</div><span class="badge">قابل للسحب</span></div>
+${tx.length?tx.map(x=>`<div class="card line"><span>${x.t}</span><b class="${x.v>0?'green':'red'}">${x.v>0?'+':''}${x.v} جنيهاً</b></div>`).join('')
 :'<div class="card muted center">لا توجد عمليات بعد</div>'}
-<button class="btn" onclick="withdraw()">👛 طلب سحب<br><small>إلى محفظة إلكترونية أو حساب بنكي</small></button>
-<div class="row"><button class="btn2" onclick="alert('محفظة إلكترونية ✔')">📱 محفظة إلكترونية<br><small>فودافون كاش - إنستاباي</small></button>
-<button class="btn2" onclick="alert('أضف حسابًا بنكيًا')">🏦 حساب بنكي<br><small>إضافة حساب جديد</small></button></div>
-<p class="muted center">🛡️ يتم تحويل المبلغ خلال 24 ساعة عمل</p>`}
+<button class="btn" onclick="withdraw()">طلب سحب</button>
+<p class="muted center">السحب إلى محفظة إلكترونية أو حساب بنكي، بعد موافقة الإدارة</p>`}
 function withdraw(){let bal=tx.reduce((s,x)=>s+x.v,0);
-if(bal<=0)return alert('لا يوجد رصيد');
-let a=prompt('مبلغ السحب؟ رصيدك '+bal);if(!a||+a>bal)return alert('مبلغ غير صحيح');
-tx.unshift({t:'سحب إلى محفظة إلكترونية',v:-+a});save();showWallet();alert('تم طلب السحب ✅')}
+if(bal<=0)return alert('لا يوجد رصيد متاح للسحب');
+let a=prompt('ما مبلغ السحب؟ رصيدك '+bal+' جنيهاً');if(!a||+a>bal)return alert('المبلغ غير صحيح');
+withdraws.unshift({name:me.name,amount:+a,status:'بانتظار موافقة الإدارة'});save();
+alert('تم إرسال طلب السحب إلى الإدارة')}
 function showAdmin(){let comm=-tx.filter(x=>x.t.includes('عمولة')).reduce((s,x)=>s+x.v,0);
 adminBox.innerHTML=`<div class="stats">
 <div class="stat"><b>${req?1:0}</b>طلبات اليوم</div>
-<div class="stat"><b>${comm}</b>عمولات الشهر بالجنيه</div>
+<div class="stat"><b>${comm}</b>العمولات بالجنيه</div>
 <div class="stat"><b>${workers.filter(w=>w.ok).length}</b>فنيون نشطون</div>
-<div class="stat"><b>0</b>شكاوى مفتوحة</div></div>
-<h3>👤+ طلبات انضمام بانتظار الموافقة</h3>
-${workers.filter(w=>!w.ok).length?workers.map((w,i)=>w.ok?'':`<div class="card">
-<b>${w.name}</b><div class="muted">${w.job} • خبرة ${w.exp||0} سنين<br>📍 ${w.area}</div>
-<div class="row"><button class="btn" onclick="workers[${i}].ok=true;save();showAdmin();showWorkers()">موافقة</button>
-<button class="btn2" onclick="workers.splice(${i},1);save();showAdmin()">رفض</button></div></div>`).join('')
-:'<div class="card muted center">لا توجد طلبات انضمام</div>'}
-<h3>👛 طلبات السحب</h3>
-${tx.filter(x=>x.t.includes('سحب')).length?tx.filter(x=>x.t.includes('سحب')).map(x=>`<div class="card line"><span>${x.t}</span><b>${-x.v} جنيه</b></div>`).join('')
-:'<div class="card muted center">لا توجد طلبات سحب</div>'}
-<h3>📋 أحدث الطلبات</h3>
-${req?`<div class="card line"><span>🛠️ ${req.job}<br><small class="muted">#${req.id} • ${req.area}</small></span>
-<span class="badge">${req.status}</span></div>`:'<div class="card muted center">لا توجد طلبات</div>'}`}
-showWorkers();
+<div class="stat"><b>${complaints.length}</b>الشكاوى</div></div>
+<h3>طلبات انضمام الفنيين</h3>
+${workers.map((w,i)=>w.ok?'':`<div class="card"><b>${w.name}</b>
+<div class="muted">${w.job} • خبرة ${w.exp||0} سنوات • ${w.area} • ${w.phone}</div>
+<div class="row"><button class="btn" onclick="workers[${i}].ok=true;save();showAdmin()">موافقة وتفعيل</button>
+<button class="btn2" onclick="workers.splice(${i},1);save();showAdmin()">رفض</button></div></div>`).join('')||'<div class="card muted center">لا توجد طلبات انضمام</div>'}
+<h3>طلبات السحب</h3>
+${withdraws.map((x,i)=>`<div class="card line"><span>${x.name}<br><small class="muted">${x.status}</small></span><b>${x.amount} جنيهاً</b></div>
+${x.status.includes('بانتظار')?`<div class="row"><button class="btn" onclick="approveWd(${i})">موافقة وتنفيذ</button>
+<button class="btn2" onclick="withdraws[${i}].status='مرفوض';save();showAdmin()">رفض</button></div>`:''}`).join('')||'<div class="card muted center">لا توجد طلبات سحب</div>'}
+<h3>الشكاوى</h3>
+${complaints.map(c=>`<div class="card"><b>#${c.id}</b> طلب #${c.order}<div>${c.txt}</div><span class="badge">${c.status}</span></div>`).join('')||'<div class="card muted center">لا توجد شكاوى</div>'}
+<h3>الموظفون وصلاحياتهم</h3>
+<div class="card"><input id="sName" placeholder="اسم الموظف"><input id="sPhone" placeholder="رقم هاتف الموظف">
+<label><input type="checkbox" id="s1" style="width:auto"> مشاهدة الطلبات</label><br>
+<label><input type="checkbox" id="s2" style="width:auto"> الموافقة على الفنيين</label><br>
+<label><input type="checkbox" id="s3" style="width:auto"> مشاهدة الأموال والسحب</label><br>
+<label><input type="checkbox" id="s4" style="width:auto"> الرد على الشكاوى</label>
+<button class="btn" onclick="addStaff()">إضافة موظف</button></div>
+${staff.map((s,i)=>`<div class="card line"><span>${s.name}<br><small class="muted">${s.perms.join('، ')||'بدون صلاحيات'}</small></span>
+<button class="btn2" style="width:auto" onclick="staff.splice(${i},1);save();showAdmin()">حذف</button></div>`).join('')}
+<h3>أحدث طلب</h3>
+${req?`<div class="card line"><span>${req.job} #${req.id}<br><small class="muted">${req.name} • ${req.area}</small></span><span class="badge">${req.status}</span></div>`
+:'<div class="card muted center">لا توجد طلبات</div>'}`}
+function approveWd(i){tx.unshift({t:'سحب معتمد',v:-withdraws[i].amount});
+withdraws[i].status='تم التنفيذ';save();showAdmin()}
+function addStaff(){if(!sName.value)return alert('يرجى كتابة اسم الموظف');
+let p=[];if(s1.checked)p.push('الطلبات');if(s2.checked)p.push('الموافقة على الفنيين');
+if(s3.checked)p.push('الأموال');if(s4.checked)p.push('الشكاوى');
+staff.unshift({name:sName.value,phone:sPhone.value,perms:p});save();showAdmin()}
 </script></body></html>
